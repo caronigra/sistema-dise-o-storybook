@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ButtonSize, ButtonState, ButtonVariant, DsButtonComponent, DsInputComponent, InputContent, InputSize, InputState, InputVariant } from '@dgsiaf/ui';
+import { ButtonSize, ButtonState, ButtonVariant, CheckboxState, DsButtonComponent, DsCheckboxComponent, DsInputComponent, InputContent, InputSize, InputState, InputVariant } from '@dgsiaf/ui';
 
 @Component({
   selector: 'ds-button-gallery',
@@ -77,4 +77,43 @@ export class InputGalleryComponent {
   variantLabel(variant: InputVariant): string { return variant === 'filled' ? 'Relleno' : 'Delineado'; }
   stateLabel(state: InputState): string { return ({ default: 'Default', focused: 'Enfocado', error: 'Error', disabled: 'Deshabilitado' })[state]; }
   contentLabel(content: InputContent): string { return ({ placeholder: 'Placeholder', label: 'Label', input: 'Input' })[content]; }
+}
+
+type CheckboxType = 'unselected' | 'selected' | 'indeterminate';
+
+@Component({
+  selector: 'ds-checkbox-gallery',
+  standalone: true,
+  imports: [CommonModule, DsCheckboxComponent],
+  template: `
+    <div class="ds-checkbox-gallery">
+      <div class="ds-checkbox-gallery__item" *ngFor="let item of items">
+        <p class="ds-checkbox-gallery__caption">{{ typeLabel(item.type) }} · {{ stateLabel(item.state) }}</p>
+        <ds-checkbox
+          [checked]="item.type === 'selected'"
+          [indeterminate]="item.type === 'indeterminate'"
+          [state]="item.state"
+          [label]="withLabel ? 'Label' : ''"
+          [ariaLabel]="'Casilla de ejemplo: ' + typeLabel(item.type) + ', ' + stateLabel(item.state)"
+        ></ds-checkbox>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .ds-checkbox-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 24px 32px; max-width: 720px; padding: 16px 0; font-family: var(--font-family-base); }
+    .ds-checkbox-gallery__item { min-width: 0; }
+    .ds-checkbox-gallery__caption { margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #464646; }
+  `],
+})
+export class CheckboxGalleryComponent {
+  @Input() withLabel = false;
+  readonly types: CheckboxType[] = ['unselected', 'selected', 'indeterminate'];
+  readonly states: CheckboxState[] = ['default', 'hover', 'disabled'];
+
+  get items(): Array<{ type: CheckboxType; state: CheckboxState }> {
+    return this.states.flatMap(state => this.types.map(type => ({ type, state })));
+  }
+
+  typeLabel(type: CheckboxType): string { return ({ unselected: 'Sin seleccionar', selected: 'Seleccionado', indeterminate: 'Indeterminado' })[type]; }
+  stateLabel(state: CheckboxState): string { return ({ default: 'Enabled', hover: 'Hover', disabled: 'Disabled' })[state]; }
 }

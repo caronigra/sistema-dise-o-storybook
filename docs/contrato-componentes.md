@@ -5,7 +5,7 @@
 ## Compatibilidad y tema
 
 - Angular: `^20.3.21` (20.3.21 o superior dentro de la versión mayor 20).
-- Importación: `DsButtonComponent` y `DsInputComponent` desde `@dgsiaf/ui`.
+- Importación: `DsButtonComponent`, `DsInputComponent` y `DsCheckboxComponent` desde `@dgsiaf/ui`.
 - Estilos: cargar una vez `@dgsiaf/ui/styles/tokens.css` en la aplicación.
 - Tema: los tokens se seleccionan en un contenedor con `data-ds-theme="cliente-rico"` o `data-ds-theme="erecauda"`. El tema cambia los valores semánticos; la aplicación no pasa un color a cada botón.
 
@@ -66,6 +66,24 @@ El evento `valueChange` emite el nuevo texto. Angular permite enlazar valor y ev
 ```
 
 El componente todavía cubre campos de texto simples; no valida formatos ni reemplaza el formulario de Conta NG. El formulario conserva la validación, el envío y los mensajes de error.
+
+## Casilla: `<ds-checkbox>`
+
+| Propiedad | Tipo y valores | Inicial | Para qué sirve |
+|---|---|---:|---|
+| `label` | `string` | `''` | Texto visible asociado a la casilla. Opcional. |
+| `ariaLabel` | `string \| null` | `null` | Nombre accesible cuando no hay texto visible. |
+| `checked` | `boolean` | `false` | Indica si la opción está seleccionada. |
+| `indeterminate` | `boolean` | `false` | Selección parcial; tiene prioridad visual sobre `checked`. |
+| `disabled` | `boolean` | `false` | Deshabilita la interacción real. |
+| `name` | `string \| null` | `null` | Nombre del campo en un formulario nativo. |
+| `state` | `default \| hover \| disabled` | `default` | Permite revisar estados en Storybook. En la aplicación, el hover lo produce el mouse; para deshabilitar se recomienda `disabled`. |
+
+El evento `checkedChange` emite el nuevo valor booleano. Al activar una casilla indeterminada, el componente pasa a seleccionada y emite `true`; recalcular el estado de un grupo es responsabilidad de la pantalla.
+
+```html
+<ds-checkbox label="Acepto los términos" [(checked)]="acepta"></ds-checkbox>
+```
 
 ## Ejemplo con tema
 

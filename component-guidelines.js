@@ -130,3 +130,46 @@ El formulario que use este componente debe decidir cuándo validar, qué mensaje
 
 **Fuente:** Pautas Diseño Aplicaciones SIAF, PDF aportado el 28 de octubre de 2026, páginas 24 a 32. Síntesis de pautas con aclaraciones técnicas sobre el alcance implementado.
 `;
+
+export const checkboxUsage = `
+## Cuándo usar un checkbox
+
+Usá una casilla para que la persona elija una o varias opciones de un conjunto, o para activar y desactivar una opción individual. Si solo se puede elegir una opción entre varias, corresponde otro control. Si el cambio se aplica al instante, como un interruptor, conviene un Toggle.
+
+## Anatomía
+
+1. **Casilla:** cuadrado de 18 px dentro de un área de interacción de 48 px.
+2. **Ícono:** tilde para Seleccionado y guion para Indeterminado.
+3. **Capa de estado:** círculo que aparece al pasar el mouse sobre una casilla seleccionada o indeterminada.
+4. **Texto:** etiqueta visible asociada al control. Es opcional; sin texto hay que indicar un nombre accesible.
+
+## Tipos y estados
+
+| Tipo | Qué comunica |
+| --- | --- |
+| Sin seleccionar | La opción no está elegida. |
+| Seleccionado | La opción está elegida. |
+| Indeterminado | Hay una selección parcial en un grupo de opciones relacionadas. |
+
+| Estado | Qué debe comunicar |
+| --- | --- |
+| Enabled | Se puede activar. |
+| Hover | El mouse está sobre la casilla. |
+| Disabled | Está visible pero no admite interacción. |
+
+## Accesibilidad
+
+- Usa un input nativo de tipo checkbox: responde a Tab y a la barra espaciadora y anuncia su estado.
+- El texto visible queda asociado a la casilla; si no hay texto, completá el nombre accesible.
+- La selección parcial se expone como estado mixto al lector de pantalla.
+- El foco por teclado muestra un anillo visible.
+- No dependas solo del color: el tilde y el guion diferencian los tipos.
+`;
+
+export const checkboxScope = `
+## Alcance del componente disponible
+
+Podés probar los tres tipos y los tres estados del set de Figma, el texto opcional, el nombre accesible y el evento de cambio. El componente no gestiona grupos: la lógica de "seleccionar todo" y el cálculo del estado indeterminado quedan a cargo de la pantalla que lo usa.
+
+**Diferencias y pendientes respecto de Figma:** el set de Figma dibuja solo la casilla, sin texto ni estado de foco. El texto usa el token color/checkbox/text/default y una tipografía 14/20 a confirmar con UX; el anillo de foco reutiliza el del botón. Ver checkbox-design-qa.md.
+`;

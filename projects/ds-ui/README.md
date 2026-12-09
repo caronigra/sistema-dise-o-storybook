@@ -10,6 +10,7 @@ Es una primera versión de trabajo. Conta NG informó Angular 20.3.21 y que el p
 
 - `DsButtonComponent` (`<ds-button>`): variantes, tamaños, estados, etiqueta, ícono y evento `clicked`.
 - `DsInputComponent` (`<ds-input>`): variantes, tamaños, estados, contenido, ayuda, contador y evento `valueChange`.
+- `DsCheckboxComponent` (`<ds-checkbox>`): tipos Sin seleccionar/Seleccionado/Indeterminado, estados Enabled/Hover/Disabled, texto opcional y evento `checkedChange`.
 
 Los componentes son standalone. Las aplicaciones Angular los importan desde `@dgsiaf/ui`; no necesitan Bootstrap. Los estilos se compilan junto con cada componente. Para activar los tokens de color, tipografía y otras propiedades, la aplicación también debe cargar `@dgsiaf/ui/styles/tokens.css`. En el repositorio, la propuesta del contrato está en `docs/contrato-componentes.md` y los pasos de publicación en `docs/publicar-paquete-gitlab.md`.
 

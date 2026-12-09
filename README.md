@@ -30,11 +30,13 @@ La librería Angular se construye en `dist/ds-ui` con `npm run build-library`. S
 
 La propuesta de nombres, propiedades, eventos y usos está en [docs/contrato-componentes.md](docs/contrato-componentes.md). La guía de publicación para el Package Registry de GitLab está en [docs/publicar-paquete-gitlab.md](docs/publicar-paquete-gitlab.md); requiere un runner activo antes de poder ejecutarla desde CI.
 
-## Botones e Input
+## Botones, Input y Checkbox
 
 Los botones ofrecen las variantes Primario, Secundario, Terciario, Link y Peligro; tamaños S/M/L/XL y estados Default, Hover y Disabled. La galería incluye las 60 combinaciones de variante, tamaño y estado.
 
 Input ofrece estilos delineado/relleno, tamaños S/M/L/XL, estados Default/Enfocado/Error/Deshabilitado, placeholder/etiqueta/contenido, texto de soporte y contador. La galería conserva las 96 combinaciones de estilo, tamaño, estado y contenido. La validación del valor queda a cargo del formulario que lo usa.
+
+Checkbox ofrece los tipos Sin seleccionar/Seleccionado/Indeterminado y los estados Enabled/Hover/Disabled del set de Figma (9 combinaciones en la galería), con texto opcional y evento `checkedChange`. La lógica de grupo ("seleccionar todo") queda a cargo de la pantalla.
 
 Las páginas Docs resumen las pautas del PDF **Pautas Diseño Aplicaciones SIAF (4)** y explican la correspondencia entre Figma y el comportamiento implementado. Los cambios de Figma todavía requieren sincronización y revisión; no se actualizan automáticamente.
 

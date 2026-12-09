@@ -1,0 +1,38 @@
+import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
+import * as Checkbox from './src/app/components/ds-checkbox.stories';
+import { checkboxUsage, checkboxScope } from './component-guidelines';
+
+<Meta of={Checkbox} name="Docs" />
+
+<Title />
+<Subtitle>Selección de una o varias opciones, con estados claros y accesibles.</Subtitle>
+
+Esta página reúne las pautas del checkbox y ejemplos que podés probar. Las historias del menú lateral conservan todas las combinaciones de tipo y estado.
+
+En esta página: [Probar](#probar-el-componente) · [Anatomía](#anatomia) · [Tipos y estados](#tipos-y-estados) · [Accesibilidad](#accesibilidad) · [Alcance](#alcance-del-componente-disponible).
+
+## Probar el componente
+
+<Canvas of={Checkbox.Playground} />
+
+### Propiedades
+
+<Controls of={Checkbox.Playground} />
+
+<Markdown>{checkboxUsage}</Markdown>
+
+## Ejemplos
+
+### Selección parcial
+
+<Canvas of={Checkbox.Indeterminado} />
+
+### Sin texto visible
+
+<Canvas of={Checkbox.SinTexto} />
+
+### Deshabilitado
+
+<Canvas of={Checkbox.Deshabilitado} />
+
+<Markdown>{checkboxScope}</Markdown>

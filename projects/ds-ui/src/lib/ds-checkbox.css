@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Roboto'; font-style: normal; font-weight: 400;
+  font-display: swap; src: url('../assets/roboto-regular.ttf') format('truetype');
+}
+
+/* Valores del set Checkbox, página 08. Checkbox, en Figma DGSIAF (nodo 58666:643).
+   Medidas: área de 48 px = 4 px + capa de estado de 40 px (radio circular) + casilla de 18 px, borde 2 px, radio 2 px. */
+.ds-checkbox {
+  --checkbox-border: var(--ds-token-color-checkbox-border-default);
+  --checkbox-fill: transparent;
+  --checkbox-layer: var(--ds-token-color-checkbox-background-default);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  cursor: pointer;
+  font-family: var(--font-family-base, 'Roboto', sans-serif);
+  font-weight: 400;
+  font-size: var(--ds-token-font-size-14);
+  line-height: var(--ds-token-font-line-height-20);
+  letter-spacing: .25px;
+  color: var(--ds-token-color-checkbox-text-default);
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-checkbox, .ds-checkbox * { box-sizing: border-box; }
+
+/* El input nativo cubre el área pero es invisible: conserva foco, teclado y accesibilidad. */
+.ds-checkbox__control {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: inherit;
+}
+.ds-checkbox__state-layer {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  padding: 11px; border-radius: 100px;
+  background: var(--checkbox-layer);
+}
+.ds-checkbox__container {
+  position: relative; display: block; width: 18px; height: 18px; border-radius: 2px;
+  border: 2px solid var(--checkbox-border);
+  background: var(--checkbox-fill);
+}
+/* Ícono check_small / check_indeterminate_small de 24 px, centrado sobre la casilla de 18 px. */
+.ds-checkbox__icon {
+  position: absolute; top: 50%; left: 50%; width: 24px; height: 24px;
+  transform: translate(-50%, -50%);
+  background: var(--ds-token-color-checkbox-icon-default);
+  mask: none; -webkit-mask: none; visibility: hidden;
+}
+.ds-checkbox[data-type='Selected'] .ds-checkbox__icon {
+  visibility: visible;
+  -webkit-mask: url('../assets/check-small.svg') center / contain no-repeat;
+  mask: url('../assets/check-small.svg') center / contain no-repeat;
+}
+.ds-checkbox[data-type='Indeterminate'] .ds-checkbox__icon {
+  visibility: visible;
+  -webkit-mask: url('../assets/check-indeterminate-small.svg') center / contain no-repeat;
+  mask: url('../assets/check-indeterminate-small.svg') center / contain no-repeat;
+}
+
+/* Seleccionado e indeterminado, habilitados: relleno sin borde visible. */
+.ds-checkbox[data-type='Selected'] .ds-checkbox__container,
+.ds-checkbox[data-type='Indeterminate'] .ds-checkbox__container {
+  --checkbox-fill: var(--ds-token-color-checkbox-background-checked);
+  --checkbox-border: transparent;
+  border-width: 0;
+}
+
+/* Hover (estado de inspección o mouse real; no aplica si está deshabilitado). */
+.ds-checkbox[data-state='Hover'][data-type='Unselected'],
+.ds-checkbox:not([data-state='Disabled'])[data-type='Unselected']:hover {
+  --checkbox-border: var(--ds-token-color-checkbox-border-hover);
+}
+.ds-checkbox[data-state='Hover'][data-type='Selected'],
+.ds-checkbox[data-state='Hover'][data-type='Indeterminate'],
+.ds-checkbox:not([data-state='Disabled'])[data-type='Selected']:hover,
+.ds-checkbox:not([data-state='Disabled'])[data-type='Indeterminate']:hover {
+  --checkbox-layer: var(--ds-token-color-checkbox-background-hover);
+}
+.ds-checkbox[data-state='Hover'][data-type='Selected'] .ds-checkbox__container,
+.ds-checkbox[data-state='Hover'][data-type='Indeterminate'] .ds-checkbox__container,
+.ds-checkbox:not([data-state='Disabled'])[data-type='Selected']:hover .ds-checkbox__container,
+.ds-checkbox:not([data-state='Disabled'])[data-type='Indeterminate']:hover .ds-checkbox__container {
+  --checkbox-fill: var(--ds-token-color-checkbox-icon-hover);
+}
+
+/* Deshabilitado. */
+.ds-checkbox[data-state='Disabled'] { cursor: not-allowed; color: var(--ds-token-color-text-disabled-default); }
+.ds-checkbox[data-state='Disabled'][data-type='Unselected'] .ds-checkbox__container {
+  --checkbox-border: var(--ds-token-color-checkbox-border-disabled);
+}
+.ds-checkbox[data-state='Disabled'][data-type='Selected'] .ds-checkbox__container,
+.ds-checkbox[data-state='Disabled'][data-type='Indeterminate'] .ds-checkbox__container {
+  --checkbox-fill: var(--ds-token-color-checkbox-background-disabled);
+}
+
+/* Foco por teclado: Figma no define este estado; se usa el mismo anillo que ds-button. */
+.ds-checkbox:has(.ds-checkbox__control:focus-visible) .ds-checkbox__state-layer {
+  outline: 2px solid var(--ds-token-color-button-primary-background-default);
+  outline-offset: 0;
+}
+
+.ds-checkbox__label { padding: 0 8px 0 4px; user-select: none; }
+.ds-checkbox--with-label { padding-right: 4px; }
