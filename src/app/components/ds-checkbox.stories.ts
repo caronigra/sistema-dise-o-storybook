@@ -1,7 +1,7 @@
 import { moduleMetadata } from '@storybook/angular';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { fn } from 'storybook/test';
-import { CheckboxGalleryComponent } from './component-galleries.component';
+import { CheckboxGalleryComponent, CheckboxStatesComponent } from './component-galleries.component';
 import { DsCheckboxComponent } from '@dgsiaf/ui';
 
 const meta: Meta<DsCheckboxComponent> = {
@@ -51,4 +51,11 @@ export const TodasLasVariantes = {
   decorators: [moduleMetadata({ imports: [CheckboxGalleryComponent] })],
   render: () => ({ template: '<ds-checkbox-gallery></ds-checkbox-gallery>' }),
   parameters: { controls: { disable: true }, docs: { source: { code: '<ds-checkbox [checked]="checked" [indeterminate]="indeterminate" [state]="state" ariaLabel="Seleccionar"></ds-checkbox>' } } },
+};
+
+export const Estados = {
+  name: 'Estados de la guía',
+  decorators: [moduleMetadata({ imports: [CheckboxStatesComponent] })],
+  render: () => ({ template: '<ds-checkbox-states></ds-checkbox-states>' }),
+  parameters: { controls: { disable: true }, docs: { source: { code: '<ds-checkbox [checked]="true" ariaLabel="Seleccionado"></ds-checkbox>' } } },
 };

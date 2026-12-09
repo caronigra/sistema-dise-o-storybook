@@ -131,9 +131,7 @@ El formulario que use este componente debe decidir cuándo validar, qué mensaje
 **Fuente:** Pautas Diseño Aplicaciones SIAF, PDF aportado el 28 de octubre de 2026, páginas 24 a 32. Síntesis de pautas con aclaraciones técnicas sobre el alcance implementado.
 `;
 
-export const checkboxDesign = `
-## Qué es
-
+export const checkboxDesignIntro = `
 Permite al usuario seleccionar una o múltiples opciones de forma independiente. Cada casilla funciona por sí sola: marcar una no afecta a las demás. Se usa dentro de formularios que requieren confirmación explícita o selección de varias opciones simultáneas.
 
 ## Cuándo usar un checkbox
@@ -141,24 +139,10 @@ Permite al usuario seleccionar una o múltiples opciones de forma independiente.
 - Cuando el usuario puede elegir más de una opción del mismo grupo.
 - Para confirmaciones del tipo "Acepto los términos y condiciones".
 - Cuando las opciones no son mutuamente excluyentes.
+`;
 
-## Estados
-
-| Estado | Qué comunica | En el componente |
-| --- | --- | --- |
-| Seleccionado | La opción está elegida. | Disponible |
-| Sin seleccionar | La opción no está elegida. | Disponible |
-| Indeterminado | Selección parcial dentro de un grupo de opciones relacionadas. | Disponible |
-| Deshabilitado | Visible pero sin interacción. | Disponible |
-| Error | Borde rojo para señalar un dato por corregir. | Pendiente: la guía lo muestra, pero todavía no existe en el set de Figma ni en el componente |
-
-Cada tipo tiene además la interacción Hover, que aparece al pasar el mouse.
-
+export const checkboxDesignTokens = `
 ## Medidas y tokens
-
-Medidas del set de Figma (página 08. Checkbox): área de interacción de 48 px, capa de estado circular de 40 px, casilla de 18 px con borde de 2 px y radio de 2 px, e ícono de 24 px centrado.
-
-Valores de ejemplo del tema cliente-rico. En erecauda cambian los azules por los verdes del tema.
 
 | Parte | Tipo y estado | Token | Valor |
 | --- | --- | --- | --- |
@@ -171,8 +155,6 @@ Valores de ejemplo del tema cliente-rico. En erecauda cambian los azules por los
 | Capa de estado | Seleccionado o indeterminado, Hover | \`color/checkbox/background/hover\` | #CFDCF6 |
 | Ícono | Seleccionado o indeterminado | \`color/checkbox/icon/default\` | #FFFFFF |
 | Texto | Con texto visible | \`color/checkbox/text/default\` | Según el tema |
-
-El borde Disabled usa el token del Checkbox; el nodo de Figma usa la variable genérica \`color/border/disabled\` (#B1B1B1). Ver checkbox-design-qa.md.
 `;
 
 export const checkboxImplementation = `

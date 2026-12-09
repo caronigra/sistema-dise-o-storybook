@@ -117,3 +117,48 @@ export class CheckboxGalleryComponent {
   typeLabel(type: CheckboxType): string { return ({ unselected: 'Sin seleccionar', selected: 'Seleccionado', indeterminate: 'Indeterminado' })[type]; }
   stateLabel(state: CheckboxState): string { return ({ default: 'Enabled', hover: 'Hover', disabled: 'Disabled' })[state]; }
 }
+
+@Component({
+  selector: 'ds-checkbox-states',
+  standalone: true,
+  imports: [CommonModule, DsCheckboxComponent],
+  template: `
+    <table class="ds-checkbox-states">
+      <thead>
+        <tr><th>Estado</th><th>Componente</th><th>Qué comunica</th><th>En el componente</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows">
+          <td>{{ row.name }}</td>
+          <td class="ds-checkbox-states__demo">
+            <ds-checkbox
+              *ngIf="row.available"
+              [checked]="row.checked"
+              [indeterminate]="row.indeterminate"
+              [disabled]="row.disabled"
+              [ariaLabel]="'Ejemplo: ' + row.name"
+            ></ds-checkbox>
+            <span *ngIf="!row.available" aria-label="Sin ejemplo disponible">—</span>
+          </td>
+          <td>{{ row.meaning }}</td>
+          <td>{{ row.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  `,
+  styles: [`
+    .ds-checkbox-states { width: 100%; border-collapse: collapse; font-family: var(--font-family-base); font-size: 14px; line-height: 20px; color: #1f1f1f; }
+    .ds-checkbox-states th, .ds-checkbox-states td { padding: 8px 16px; border: 1px solid #e0e0e0; text-align: left; vertical-align: middle; }
+    .ds-checkbox-states th { background: #f6f6f6; font-weight: 600; }
+    .ds-checkbox-states__demo { text-align: center; width: 120px; }
+  `],
+})
+export class CheckboxStatesComponent {
+  readonly rows = [
+    { name: 'Seleccionado', checked: true, indeterminate: false, disabled: false, available: true, meaning: 'La opción está elegida.', status: 'Disponible' },
+    { name: 'Sin seleccionar', checked: false, indeterminate: false, disabled: false, available: true, meaning: 'La opción no está elegida.', status: 'Disponible' },
+    { name: 'Indeterminado', checked: false, indeterminate: true, disabled: false, available: true, meaning: 'Selección parcial dentro de un grupo de opciones relacionadas.', status: 'Disponible' },
+    { name: 'Deshabilitado', checked: true, indeterminate: false, disabled: true, available: true, meaning: 'Visible pero sin interacción.', status: 'Disponible' },
+    { name: 'Error', checked: false, indeterminate: false, disabled: false, available: false, meaning: 'Borde rojo para señalar un dato por corregir.', status: 'Pendiente: la guía lo muestra, pero todavía no existe en el set de Figma ni en el componente' },
+  ];
+}

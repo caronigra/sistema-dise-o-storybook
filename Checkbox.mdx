@@ -1,19 +1,21 @@
-import { Meta, Title, Subtitle, Canvas, Controls, Markdown } from '@storybook/addon-docs/blocks';
+import { Meta, Title, Subtitle, Canvas, Controls, Markdown, Story } from '@storybook/addon-docs/blocks';
 import * as Checkbox from './src/app/components/ds-checkbox.stories';
-import { checkboxDesign, checkboxImplementation } from './component-guidelines';
+import { checkboxDesignIntro, checkboxDesignTokens, checkboxImplementation } from './component-guidelines';
 
 <Meta of={Checkbox} name="Docs" />
 
 <Title />
 <Subtitle>Selección independiente de una o varias opciones.</Subtitle>
 
-La página tiene dos partes: el **diseño**, con lo que define la guía y Figma, y la **implementación**, con lo que necesita quien lo usa en código. Entre las dos podés probar el componente.
+<Markdown>{checkboxDesignIntro}</Markdown>
 
-En esta página: [Qué es](#que-es) · [Estados](#estados) · [Medidas y tokens](#medidas-y-tokens) · [Probar](#probar-el-componente) · [Uso rápido](#uso-rapido) · [API](#api) · [Accesibilidad](#accesibilidad) · [Qué no cubre](#que-no-cubre).
+## Estados
 
-# Diseño
+<Story of={Checkbox.Estados} />
 
-<Markdown>{checkboxDesign}</Markdown>
+Cada tipo tiene además la interacción Hover, que aparece al pasar el mouse.
+
+<Markdown>{checkboxDesignTokens}</Markdown>
 
 ## Probar el componente
 
