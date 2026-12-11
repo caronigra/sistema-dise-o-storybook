@@ -128,3 +128,26 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
   .option { padding: 24px; }
 }
 .brand { color: #006400; }
+
+/* Tarjetas: filas comparables, ícono chico y ayuda en un solo bloque */
+.option h2 { font-size: 20px; font-weight: 500; line-height: 28px; margin: 0; }
+.option__head { flex-direction: row; align-items: flex-start; gap: 16px; }
+.option__head p { margin: 4px 0 0; color: #5c636a; }
+.icono { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: #e0ffe6; color: #006400; }
+.option svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.opciones { list-style: none; margin: 0; padding: 0; }
+.opciones li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #dfdfdf; }
+.opciones svg { flex: 0 0 24px; color: #006400; }
+.opciones strong { display: block; font-weight: 500; }
+.sub { display: block; color: #5c636a; }
+.option__foot { margin-top: auto; }
+.asociar { text-align: center; margin: 16px 0 0; }
+.ayuda { margin-top: 32px; background: #fff; border: 1px solid #002800; border-radius: 16px; padding: 24px 32px; }
+.ayuda h2 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
+.ayuda__links { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+@media (max-width: 700px) { .ayuda { padding: 24px; } }
+.opciones li { padding: 12px 0; line-height: 20px; }
+.sub { font-size: 13px; }
+.body { padding-top: 32px; }
+.hero { margin-bottom: 24px; }
+.option { padding: 24px; gap: 16px; }

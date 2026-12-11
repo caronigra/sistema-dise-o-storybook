@@ -33,42 +33,49 @@
       <section class="cards">
         <article class="option">
           <div class="option__head">
-            <img class="illu" src="img/con-clave.png" width="96" height="143" alt="">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
             <div>
-              <h3>Con clave fiscal</h3>
-              <p>Si ya tenés <strong class="brand">eRECAUDA</strong> asociado a tu clave fiscal.</p>
-              <p><button class="linklike link" (click)="modal.set('info')">Cómo asociar eRECAUDA a tu clave fiscal</button></p>
+              <h2>Con clave fiscal</h2>
+              <p>Si ya asociaste eRECAUDA a tu clave fiscal</p>
             </div>
           </div>
-          <ds-button label="INGRESAR CON CLAVE" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
-          <p>Podés generar:</p>
-          <ul class="checks">
-            <li><strong>VEP:</strong> pagás online desde Banelco, Link, Interbanking o una billetera.
-              <span class="more"><button class="linklike link" (click)="modal.set('vep')">Ver billeteras para pagar VEP</button></span></li>
-            <li><strong>Historial:</strong> consultás tus comprobantes y generás uno nuevo a partir de otro.</li>
-            <li><strong>Código QR:</strong> pagás con una billetera electrónica.
-              <span class="more"><button class="linklike link" (click)="modal.set('qr')">Ver billeteras para pagar con QR</button></span></li>
-            <li><strong>Boleta de Pago (BP):</strong> la imprimís y pagás en una entidad, o la pagás online.
-              <span class="more"><button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button> <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button></span></li>
+          <ul class="opciones" aria-label="Qué podés hacer">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span><strong>Volante Electrónico de Pago (VEP)</strong><span class="sub">Banelco, Link, Interbanking o billetera</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una billetera electrónica</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">En una entidad habilitada u online</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Generá uno nuevo a partir de otro</span></span></li>
           </ul>
+          <div class="option__foot">
+            <ds-button label="INGRESAR CON CLAVE" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
+            <p class="asociar"><button class="linklike link" (click)="modal.set('info')">Cómo asociar eRECAUDA a tu clave fiscal</button></p>
+          </div>
         </article>
         <article class="option">
           <div class="option__head">
-            <img class="illu" src="img/sin-clave.png" width="112" height="143" alt="">
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg></span>
             <div>
-              <h3>Sin clave fiscal</h3>
-              <p>Si no tenés clave fiscal o todavía no asociaste <strong class="brand">eRECAUDA</strong>.</p>
+              <h2>Sin clave fiscal</h2>
+              <p>Si no tenés clave fiscal o todavía no asociaste eRECAUDA</p>
             </div>
           </div>
-          <ds-button label="INGRESAR SIN CLAVE" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
-          <p>Podés generar:</p>
-          <ul class="checks">
-            <li><strong>Código QR:</strong> pagás con una billetera electrónica.
-              <span class="more"><button class="linklike link" (click)="modal.set('qr')">Ver billeteras para pagar con QR</button></span></li>
-            <li><strong>Boleta de Pago (BP):</strong> la imprimís y pagás en una entidad, o la pagás online.
-              <span class="more"><button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button> <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button></span></li>
+          <ul class="opciones" aria-label="Qué podés hacer">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una billetera electrónica</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">En una entidad habilitada u online</span></span></li>
           </ul>
+          <div class="option__foot">
+            <ds-button variant="tertiary" label="INGRESAR SIN CLAVE" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
+            <p class="asociar" aria-hidden="true">&nbsp;</p>
+          </div>
         </article>
+      </section>
+      <section class="ayuda" aria-labelledby="ayuda-titulo">
+        <h2 id="ayuda-titulo">¿Dónde podés pagar?</h2>
+        <div class="ayuda__links">
+          <button class="linklike link" (click)="modal.set('vep')">Billeteras para pagar VEP</button>
+          <button class="linklike link" (click)="modal.set('qr')">Billeteras para pagar con QR</button>
+          <button class="linklike link" (click)="modal.set('pendiente')">Entidades para pagar boletas</button>
+          <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
+        </div>
       </section>
     </ng-container>
 
