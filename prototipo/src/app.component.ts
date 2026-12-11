@@ -1,3 +1,4 @@
+import { DialogFocusDirective } from './dialog-focus.directive';
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
@@ -15,7 +16,7 @@ const VACIO = { cuit: '', obligado: '', telefono: '', correo: '', receptora: '',
 @Component({
   selector: 'pr-root',
   standalone: true,
-  imports: [CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent],
+  imports: [DialogFocusDirective, CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {

@@ -16,7 +16,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav__spacer { flex: 1; }
 .user { font-size: 16px; }
 .linklike { border: 0; background: none; padding: 0; text-decoration: underline; cursor: pointer; }
-.link { color: #007aff; }
+.link { color: var(--color-azul-500); }
 .body { background: #f4fff5; padding: 32px; }
 .hero { display: flex; gap: 32px; align-items: center; padding-bottom: 32px; }
 .hero h2 { font-size: 40px; line-height: 70px; margin: 0; }
@@ -96,3 +96,24 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
   .lead { font-size: 20px; line-height: 32px; } .header h1 { font-size: 32px; line-height: 48px; } .header p { font-size: 18px; line-height: 24px; }
   .footer { padding: 24px 16px; } .dialog { padding: 20px; } .steps li { font-size: 18px; }
 }
+
+/* Mejoras de usabilidad del Inicio */
+.hero { align-items: center; }
+.hero h2 { margin: 0 0 4px; }
+.hero .lead { margin: 0; line-height: 1.5; }
+.hero img { width: 160px; height: auto; }
+.option__head { gap: 24px; }
+.option ds-button, .option ds-button button { display: flex; width: 100%; justify-content: center; }
+.more { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.tag { display: inline-block; border: 1px solid #006400; color: #006400; border-radius: 999px; padding: 0 8px; font-size: 12px; line-height: 20px; white-space: nowrap; }
+.dialog:focus { outline: none; }
+/* Los botones de ingreso tienen que verse sin desplazarse */
+.header { padding-top: 12px; padding-bottom: 8px; }
+.header h1, .header p { margin-top: 0; margin-bottom: 0; }
+.nav { padding-top: 4px; padding-bottom: 4px; min-height: 0; }
+.body { padding-top: 20px; }
+.hero { margin-top: 0; margin-bottom: 20px; }
+.hero img { width: 112px; }
+.hero h2 { font-size: 28px; line-height: 36px; }
+.hero .lead { font-size: 18px; }
+.option { padding-top: 24px; gap: 16px; }

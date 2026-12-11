@@ -24,44 +24,49 @@
     <!-- Inicio -->
     <ng-container *ngIf="screen() === 'home'">
       <section class="hero">
-        <img src="img/hero.png" width="250" height="254" alt="">
+        <img src="img/hero.png" width="160" height="163" alt="">
         <div>
-          <h2 class="brand">eRECAUDA</h2>
-          <p class="lead">Te permite generar comprobantes para pagar tus obligaciones con organismos del Estado Nacional.<br>¿Cómo podés generar un comprobante?</p>
+          <h2 class="brand">Generá tu comprobante de pago</h2>
+          <p class="lead">Pagá tus obligaciones con organismos del Estado Nacional. Elegí cómo ingresar.</p>
         </div>
       </section>
       <section class="cards">
         <article class="option">
           <div class="option__head">
-            <img class="illu" src="img/con-clave.png" width="128" height="191" alt="">
+            <img class="illu" src="img/con-clave.png" width="96" height="143" alt="">
             <div>
               <h3>Con clave fiscal</h3>
-              <p>Si ya tenés el servicio <strong class="brand">eRECAUDA</strong> asociado a tu clave fiscal, ingresá con tu clave.</p>
-              <p>Si todavía no lo tenés asociado, seguí <button class="linklike link" (click)="modal.set('info')">estos pasos</button> o ingresá por la opción sin clave fiscal.</p>
+              <p>Si ya tenés <strong class="brand">eRECAUDA</strong> asociado a tu clave fiscal.</p>
+              <p><button class="linklike link" (click)="modal.set('info')">Cómo asociar eRECAUDA a tu clave fiscal</button></p>
             </div>
           </div>
           <ds-button label="INGRESAR CON CLAVE" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
           <p>Podés generar:</p>
           <ul class="checks">
-            <li>Un Volante Electrónico de Pago (VEP) para pagar online a través de redes como Banelco, Link o Interbanking o las siguientes <button class="linklike link" (click)="modal.set('vep')">billeteras para pago de VEPs</button>.</li>
-            <li>Un código QR para pagar con una <button class="linklike link" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</li>
-            <li>Una Boleta de Pago (BP) para imprimir y pagar en una <button class="linklike link" (click)="modal.set('pendiente')">entidad habilitada</button> o de forma online en <button class="linklike link" (click)="modal.set('provincia')">Provincia NET</button>.</li>
+            <li><strong>VEP:</strong> pagás online desde Banelco, Link, Interbanking o una billetera. <span class="tag">Solo con clave fiscal</span>
+              <span class="more"><button class="linklike link" (click)="modal.set('vep')">Ver billeteras para pagar VEP</button></span></li>
+            <li><strong>Historial:</strong> consultás tus comprobantes y generás uno nuevo a partir de otro. <span class="tag">Solo con clave fiscal</span></li>
+            <li><strong>Código QR:</strong> pagás con una billetera electrónica.
+              <span class="more"><button class="linklike link" (click)="modal.set('qr')">Ver billeteras para pagar con QR</button></span></li>
+            <li><strong>Boleta de Pago (BP):</strong> la imprimís y pagás en una entidad, o la pagás online.
+              <span class="more"><button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button> <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button></span></li>
           </ul>
-          <div class="alert alert--info">Podés consultar tu historial de comprobantes y generar uno nuevo a partir de uno anterior.</div>
         </article>
         <article class="option">
           <div class="option__head">
-            <img class="illu" src="img/sin-clave.png" width="150" height="191" alt="">
+            <img class="illu" src="img/sin-clave.png" width="112" height="143" alt="">
             <div>
               <h3>Sin clave fiscal</h3>
-              <p>Si no tenés clave fiscal o no asociaste el servicio eRECAUDA a tu clave fiscal, ingresá por esta opción.</p>
+              <p>Si no tenés clave fiscal o todavía no asociaste <strong class="brand">eRECAUDA</strong>.</p>
             </div>
           </div>
           <ds-button label="INGRESAR SIN CLAVE" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
           <p>Podés generar:</p>
           <ul class="checks">
-            <li>Un código QR para pagar con una <button class="linklike link" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</li>
-            <li>Una Boleta de Pago (BP) para imprimir y pagar en una <button class="linklike link" (click)="modal.set('pendiente')">entidad habilitada</button> o de forma online en <button class="linklike link" (click)="modal.set('provincia')">Provincia NET</button>.</li>
+            <li><strong>Código QR:</strong> pagás con una billetera electrónica.
+              <span class="more"><button class="linklike link" (click)="modal.set('qr')">Ver billeteras para pagar con QR</button></span></li>
+            <li><strong>Boleta de Pago (BP):</strong> la imprimís y pagás en una entidad, o la pagás online.
+              <span class="more"><button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button> <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button></span></li>
           </ul>
         </article>
       </section>
@@ -221,7 +226,7 @@
 
 <!-- Modales -->
 <div class="overlay" *ngIf="modal()" (keydown.escape)="cerrar()">
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
+  <div class="dialog" appDialogFocus role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
     <ng-container *ngIf="modal() === 'salir'">
       <h3 id="dialog-title">Salir</h3>
       <p>¿Está seguro que desea salir?</p>
