@@ -129,20 +129,28 @@ export class AppComponent {
     this.go('comprobante');
   }
 
-  readonly tipos = [
-    { id: 'vep', nombre: 'VEP' },
-    { id: 'qr', nombre: 'Código QR' },
-    { id: 'bp', nombre: 'Boleta de pago' }
+  buscar = '';
+  readonly billeteras = [
+    { nombre: 'Mercado Pago', vep: true }, { nombre: 'Cuenta DNI', vep: true }, { nombre: 'PVS', vep: true },
+    { nombre: 'Belo', vep: true }, { nombre: 'AL2', vep: true }, { nombre: 'ePagos', vep: true },
+    { nombre: 'Fiwind', vep: true }, { nombre: 'Sidom Pay', vep: false }
   ];
-  tipo = 'vep';
 
-  moverTab(event: KeyboardEvent): void {
-    const paso = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (!paso) return;
-    event.preventDefault();
-    const actual = this.tipos.findIndex(t => t.id === this.tipo);
-    this.tipo = this.tipos[(actual + paso + this.tipos.length) % this.tipos.length].id;
-    document.getElementById('tab-' + this.tipo)?.focus();
+  private normalizar(texto: string): string {
+    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+
+  billeterasFiltradas() {
+    const q = this.normalizar(this.buscar);
+    return this.billeteras.filter(b => this.normalizar(b.nombre).includes(q));
+  }
+
+  mensajeBusqueda(): string {
+    if (!this.buscar.trim()) return '';
+    const r = this.billeterasFiltradas();
+    if (r.length === 0) return 'No encontramos esa billetera. Podés pagar desde tu banco o con una boleta.';
+    if (r.length === 1) return r[0].vep ? `${r[0].nombre}: podés pagar con VEP o con código QR.` : `${r[0].nombre}: podés pagar con código QR.`;
+    return `${r.length} billeteras coinciden.`;
   }
 
   valorDe(event: Event): string { return (event.target as HTMLSelectElement).value; }
