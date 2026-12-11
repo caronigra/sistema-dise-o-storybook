@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "outDir": "./out-tsc", "types": [], "baseUrl": "../" },
+  "files": ["src/main.ts"],
+  "include": []
+}
