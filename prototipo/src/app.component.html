@@ -93,7 +93,7 @@
                 <ds-input label="N° CUIT/ CUIL/ CDI/DNI*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.cuit" [state]="estado(documentoValido(form.cuit), form.cuit)" (valueChange)="form.cuit = $event"></ds-input>
                 <p class="support" [class.support--error]="estado(documentoValido(form.cuit), form.cuit) === 'error'">{{ estado(documentoValido(form.cuit), form.cuit) === 'error' ? 'Ingresá 7, 8 u 11 números' : 'Sin espacios ni guiones' }}</p>
               </div>
-              <div><label class="field field--ro"><span>Nombre del contribuyente</span><input readonly [value]="nombre(form.cuit)" aria-describedby="ayuda-nombre1"></label><p class="support" id="ayuda-nombre1">Se completa solo al ingresar el número</p></div>
+              <div><ds-input label="Nombre del contribuyente" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [disabled]="true" state="disabled" [value]="nombre(form.cuit)"></ds-input><p class="support" id="ayuda-nombre1">Se completa solo al ingresar el número</p></div>
             </div>
             <h3>Obligado / Usuario</h3>
             <p class="hint">Es el usuario que ingresa al sistema.</p>
@@ -102,7 +102,7 @@
                 <ds-input label="N° CUIT/ CUIL/ CDI/DNI*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.obligado" [state]="estado(documentoValido(form.obligado), form.obligado)" (valueChange)="form.obligado = $event"></ds-input>
                 <p class="support" [class.support--error]="estado(documentoValido(form.obligado), form.obligado) === 'error'">{{ estado(documentoValido(form.obligado), form.obligado) === 'error' ? 'Ingresá 7, 8 u 11 números' : 'Sin espacios ni guiones' }}</p>
               </div>
-              <div><label class="field field--ro"><span>Nombre del obligado</span><input readonly [value]="nombre(form.obligado)" aria-describedby="ayuda-nombre2"></label><p class="support" id="ayuda-nombre2">Se completa solo al ingresar el número</p></div>
+              <div><ds-input label="Nombre del obligado" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [disabled]="true" state="disabled" [value]="nombre(form.obligado)"></ds-input><p class="support" id="ayuda-nombre2">Se completa solo al ingresar el número</p></div>
             </div>
           </section>
 
