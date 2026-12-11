@@ -41,9 +41,9 @@
             </div>
           </div>
           <ul class="opciones" aria-label="Qué podés hacer">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span><strong>Volante Electrónico de Pago (VEP)</strong><span class="sub">Banelco, Link, Interbanking o billetera</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una billetera electrónica</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">En una entidad habilitada u online</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span><strong>Volante Electrónico de Pago (VEP)</strong><span class="sub">para pagar online a través de redes como Banelco, Link o Interbanking o las siguientes <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('vep')">billeteras para pago de VEPs</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button></span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Pago presencial en una entidad habilitada o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Generá uno nuevo a partir de otro</span></span></li>
           </ul>
           <div class="option__foot">
@@ -60,24 +60,14 @@
             </div>
           </div>
           <ul class="opciones" aria-label="Qué podés hacer">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una billetera electrónica</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">En una entidad habilitada u online</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button></span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Pago presencial en una entidad habilitada o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
           </ul>
           <div class="option__foot">
             <ds-button variant="tertiary" label="Ingresar sin clave" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
             <p class="asociar" aria-hidden="true">&nbsp;</p>
           </div>
         </article>
-      </section>
-      <section class="ayuda" aria-labelledby="ayuda-titulo">
-        <h2 id="ayuda-titulo">¿Cómo querés pagar?</h2>
-        <div class="elegir" role="group" aria-labelledby="ayuda-titulo">
-          <button *ngFor="let v of vias" type="button" class="via-btn" aria-haspopup="dialog" (click)="modal.set(v.modal)">
-            <span class="icono" [innerHTML]="v.icono"></span>
-            <span class="via-btn__t">{{ v.titulo }}</span>
-            <span class="via-btn__s">{{ v.sub }}</span>
-          </button>
-        </div>
       </section>
     </ng-container>
 
