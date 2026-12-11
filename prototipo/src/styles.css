@@ -180,3 +180,12 @@ thead th { background: var(--ds-token-palette-brand-erecauda-green-100); color: 
   .card { padding: var(--ds-token-spacing-16); }
 }
 .row--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* Modal: secciones como superficies tonales (sin trazo). Los campos conservan su borde fuerte y se leen sobre fondo suave. */
+.card--modal, .card--modal:has(table) { border: 0; background: var(--ds-token-color-background-subtle); }
+.card--modal ds-input, .card--modal pr-select, .card--modal .upload, .card--modal .files li { --ds-field-bg: #fff; }
+.card--modal .sel__field, .card--modal .sel__input, .card--modal .upload { background: #fff; }
+.card--modal .files li { background: #fff; }
+.card--modal ds-input input, .card--modal ds-input .input { background-color: #fff; }
+.card--modal table { background: #fff; border-radius: var(--ds-token-border-radius-8); }
+.card--modal h3 { display: flex; align-items: center; gap: var(--ds-token-spacing-8); }
