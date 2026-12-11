@@ -15,7 +15,7 @@
       <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
       <span class="nav__spacer"></span>
       <ng-container *ngIf="screen() !== 'home'">
-        <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo Comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
+        <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
         <span class="user">Anónimo <button class="linklike" (click)="modal.set('salir')">Salir</button></span>
       </ng-container>
     </nav>
@@ -29,6 +29,7 @@
           <h1 class="brand">Generá tu comprobante de pago</h1>
           <p class="lead">Pagá tus obligaciones con organismos del Estado Nacional. Elegí cómo ingresar.</p>
         </div>
+        <img src="img/hero.png" width="128" height="130" alt="">
       </section>
       <section class="cards">
         <article class="option">
@@ -46,7 +47,7 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Generá uno nuevo a partir de otro</span></span></li>
           </ul>
           <div class="option__foot">
-            <ds-button label="INGRESAR CON CLAVE" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
+            <ds-button label="Ingresar con clave" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
             <p class="asociar"><button class="linklike link" (click)="modal.set('info')">Cómo asociar eRECAUDA a tu clave fiscal</button></p>
           </div>
         </article>
@@ -63,18 +64,34 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">En una entidad habilitada u online</span></span></li>
           </ul>
           <div class="option__foot">
-            <ds-button variant="tertiary" label="INGRESAR SIN CLAVE" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
+            <ds-button variant="tertiary" label="Ingresar sin clave" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
             <p class="asociar" aria-hidden="true">&nbsp;</p>
           </div>
         </article>
       </section>
       <section class="ayuda" aria-labelledby="ayuda-titulo">
         <h2 id="ayuda-titulo">¿Dónde podés pagar?</h2>
-        <div class="ayuda__links">
-          <button class="linklike link" (click)="modal.set('vep')">Billeteras para pagar VEP</button>
-          <button class="linklike link" (click)="modal.set('qr')">Billeteras para pagar con QR</button>
-          <button class="linklike link" (click)="modal.set('pendiente')">Entidades para pagar boletas</button>
-          <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
+        <p>Elegí tu tipo de comprobante.</p>
+        <div class="tabs" role="tablist" aria-labelledby="ayuda-titulo" (keydown)="moverTab($event)">
+          <button *ngFor="let t of tipos" type="button" role="tab" class="tab" [id]="'tab-' + t.id" aria-controls="panel-pago"
+            [attr.aria-selected]="tipo === t.id" [tabindex]="tipo === t.id ? 0 : -1" (click)="tipo = t.id">{{ t.nombre }}</button>
+        </div>
+        <div class="panel" id="panel-pago" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'tab-' + tipo">
+          <ng-container *ngIf="tipo === 'vep'">
+            <p>Pagá online desde <strong>Banelco, Link, Interbanking</strong> o una de estas billeteras:</p>
+            <img src="img/billeteras-vep.png" width="458" height="218" alt="Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos y Fiwind">
+          </ng-container>
+          <ng-container *ngIf="tipo === 'qr'">
+            <p>Escaneá el código <strong>desde la app de la billetera</strong>, no desde la cámara del teléfono.</p>
+            <img src="img/billeteras-qr.png" width="458" height="218" alt="Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos, Fiwind y Sidom Pay">
+          </ng-container>
+          <ng-container *ngIf="tipo === 'bp'">
+            <p>Imprimila y pagala en una <strong>entidad habilitada</strong>, o pagala online en <strong>Provincia NET</strong>.</p>
+            <div class="ayuda__links">
+              <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
+              <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
+            </div>
+          </ng-container>
         </div>
       </section>
     </ng-container>
@@ -149,7 +166,7 @@
 
         <section class="card card--inline" *ngIf="!concepto">
           <strong>Seleccionar Concepto a Pagar*</strong>
-          <ds-button label="Agregar Concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
+          <ds-button label="Agregar concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
         </section>
       </ng-container>
 
@@ -238,8 +255,8 @@
       <h3 id="dialog-title">Salir</h3>
       <p>¿Está seguro que desea salir?</p>
       <div class="actions">
-        <ds-button variant="tertiary" label="CANCELAR" [showIcon]="false" (clicked)="modal.set(null)"></ds-button>
-        <ds-button label="CONFIRMAR" [showIcon]="false" (clicked)="reset('home')"></ds-button>
+        <ds-button variant="tertiary" label="Cancelar" [showIcon]="false" (clicked)="modal.set(null)"></ds-button>
+        <ds-button label="Confirmar" [showIcon]="false" (clicked)="reset('home')"></ds-button>
       </div>
     </ng-container>
 
@@ -255,7 +272,7 @@
         <li>Seleccioná del listado la persona física o jurídica para la cual querés operar en <strong>eRECAUDA</strong> y luego presioná <strong>"Buscar"</strong>.</li>
         <li>Seleccioná <strong>"Ministerio de Economía"</strong> → <strong>"Servicios Interactivos"</strong> → <strong>"eRECAUDA"</strong>.</li>
       </ol>
-      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">ARCA</button><ds-button label="CERRAR" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">ARCA</button><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
       <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
     </ng-container>
 
@@ -269,15 +286,8 @@
         <li>Usá tu cuenta de Google o generá un usuario nuevo.</li>
         <li>Si creaste un nuevo usuario completá los datos, confirmá el registro y generá la contraseña mediante el enlace que vas a recibir por correo.</li>
       </ol>
-      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">LINK EXTERNO</button><ds-button label="CERRAR" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">Link externo</button><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
       <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
-    </ng-container>
-
-    <ng-container *ngIf="modal() === 'vep' || modal() === 'qr'">
-      <h3 id="dialog-title">Billeteras electrónicas habilitadas</h3>
-      <div class="alert alert--warning">Tené en cuenta que la lectura del QR debe realizarse desde la app de la billetera y no desde la cámara de fotos del teléfono inteligente.</div>
-      <img class="modal-img" [src]="'img/billeteras-' + modal() + '.png'" [alt]="'Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos, Fiwind' + (modal() === 'qr' ? ' y Sidom Pay' : '')">
-      <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
     </ng-container>
 
     <ng-container *ngIf="modal() === 'pendiente'">

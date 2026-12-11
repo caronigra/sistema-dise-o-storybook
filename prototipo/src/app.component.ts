@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
-type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'pendiente';
+type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'pendiente';
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
 
 const EJEMPLO = {
@@ -127,6 +127,22 @@ export class AppComponent {
       return;
     }
     this.go('comprobante');
+  }
+
+  readonly tipos = [
+    { id: 'vep', nombre: 'VEP' },
+    { id: 'qr', nombre: 'Código QR' },
+    { id: 'bp', nombre: 'Boleta de pago' }
+  ];
+  tipo = 'vep';
+
+  moverTab(event: KeyboardEvent): void {
+    const paso = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!paso) return;
+    event.preventDefault();
+    const actual = this.tipos.findIndex(t => t.id === this.tipo);
+    this.tipo = this.tipos[(actual + paso + this.tipos.length) % this.tipos.length].id;
+    document.getElementById('tab-' + this.tipo)?.focus();
   }
 
   valorDe(event: Event): string { return (event.target as HTMLSelectElement).value; }
