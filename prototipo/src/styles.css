@@ -63,7 +63,7 @@ svg { width: 24px; height: 24px; fill: currentColor; flex: 0 0 auto; }
 .steps__n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--ds-token-border-radius-full); border: 1px solid currentColor; font-size: var(--ds-token-font-size-14); line-height: 1; }
 .steps li.on { color: var(--ds-token-color-text-primary-default); border-color: var(--ds-token-color-tab-indicator-default); }
 .steps li.on .steps__n { background: var(--ds-token-color-tab-indicator-default); border-color: var(--ds-token-color-tab-indicator-default); color: var(--ds-token-color-text-inverse-default); }
-.card { background: var(--ds-token-color-card-background-default); border-radius: var(--ds-token-border-radius-16); padding: var(--ds-token-spacing-32); margin: 0; }
+.card { border: 1px solid var(--ds-token-color-border-strong); background: var(--ds-token-color-card-background-default); border-radius: var(--ds-token-border-radius-16); padding: var(--ds-token-spacing-32); margin: 0; }
 .card:has(table) { overflow-x: auto; }
 .card--inline { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-token-spacing-16); flex-wrap: wrap; }
 .card h2 { font-size: var(--ds-token-font-size-24); font-weight: var(--ds-token-font-weight-500); line-height: var(--ds-token-font-line-height-32); margin: 0 0 var(--ds-token-spacing-16); }
@@ -88,7 +88,7 @@ thead th { background: var(--ds-token-palette-brand-erecauda-green-100); color: 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .actions { display: flex; justify-content: flex-end; gap: var(--ds-token-spacing-16); flex-wrap: wrap; margin-top: var(--ds-token-spacing-8); }
 .actions--center { justify-content: center; }
-.medios { border: 1px solid var(--ds-token-color-border-subtle); border-radius: var(--ds-token-border-radius-8); padding: var(--ds-token-spacing-16) var(--ds-token-spacing-24); display: grid; gap: var(--ds-token-spacing-16); font-size: var(--ds-token-font-size-16); }
+.medios { border: 1px solid var(--ds-token-color-border-strong); border-radius: var(--ds-token-border-radius-8); padding: var(--ds-token-spacing-16) var(--ds-token-spacing-24); display: grid; gap: var(--ds-token-spacing-16); font-size: var(--ds-token-font-size-16); }
 .medios legend { font-weight: var(--ds-token-font-weight-700); padding: 0 var(--ds-token-spacing-8); }
 .captcha { border: 1px solid var(--ds-token-color-border-subtle); background: var(--ds-token-color-background-subtle); border-radius: var(--ds-token-border-radius-4); padding: var(--ds-token-spacing-16); width: fit-content; }
 .receipt { text-align: center; padding: var(--ds-token-spacing-32) var(--ds-token-spacing-16); font-size: var(--ds-token-font-size-16); }
