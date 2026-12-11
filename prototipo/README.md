@@ -8,5 +8,5 @@ Lo demás (desplegables, tabla, modales, avisos, encabezado y pie) es provisorio
 npm ci            # en la raíz del repo
 npm run build-tokens
 cd prototipo
-npx ng serve      # o: npx ng build --base-href /sistema-dise-o-storybook/
+npx ng serve      # o: npx ng build --base-href /erecauda-prototipo/
 ```

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
-type Modal = null | 'concepto' | 'salir' | 'info' | 'pendiente';
+type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'pendiente';
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
 
 const EJEMPLO = {
@@ -34,6 +34,11 @@ export class AppComponent {
   aviso = '';
   // Se incrementa para recrear los ds-input cuando los valores cambian desde el código.
   version = 0;
+
+  cerrar(): void {
+    this.modal.set(null);
+    this.aviso = '';
+  }
 
   go(screen: Screen): void {
     this.screen.set(screen);

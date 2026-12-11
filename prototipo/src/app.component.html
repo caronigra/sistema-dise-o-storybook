@@ -24,7 +24,7 @@
     <!-- Inicio -->
     <ng-container *ngIf="screen() === 'home'">
       <section class="hero">
-        <div class="placeholder placeholder--round" aria-hidden="true">Ilustración</div>
+        <img src="img/hero.png" width="250" height="254" alt="">
         <div>
           <h2 class="brand">eRECAUDA</h2>
           <p class="lead">Te permite generar comprobantes para pagar tus obligaciones con organismos del Estado Nacional.<br>¿Cómo podés generar un comprobante?</p>
@@ -33,7 +33,7 @@
       <section class="cards">
         <article class="option">
           <div class="option__head">
-            <div class="placeholder" aria-hidden="true">Ilustración</div>
+            <img class="illu" src="img/con-clave.png" width="128" height="191" alt="">
             <div>
               <h3>Con clave fiscal</h3>
               <p>Si ya tenés el servicio <strong class="brand">eRECAUDA</strong> asociado a tu clave fiscal, ingresá con tu clave.</p>
@@ -43,15 +43,15 @@
           <ds-button label="INGRESAR CON CLAVE" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
           <p>Podés generar:</p>
           <ul class="checks">
-            <li>Un Volante Electrónico de Pago (VEP) para pagar online a través de redes como Banelco, Link o Interbanking.</li>
-            <li>Un código QR para pagar con una billetera electrónica habilitada.</li>
-            <li>Una Boleta de Pago (BP) para imprimir y pagar en una entidad habilitada o de forma online en Provincia NET.</li>
+            <li>Un Volante Electrónico de Pago (VEP) para pagar online a través de redes como Banelco, Link o Interbanking o las siguientes <button class="linklike link" (click)="modal.set('vep')">billeteras para pago de VEPs</button>.</li>
+            <li>Un código QR para pagar con una <button class="linklike link" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</li>
+            <li>Una Boleta de Pago (BP) para imprimir y pagar en una <button class="linklike link" (click)="modal.set('pendiente')">entidad habilitada</button> o de forma online en <button class="linklike link" (click)="modal.set('provincia')">Provincia NET</button>.</li>
           </ul>
           <div class="alert alert--info">Podés consultar tu historial de comprobantes y generar uno nuevo a partir de uno anterior.</div>
         </article>
         <article class="option">
           <div class="option__head">
-            <div class="placeholder" aria-hidden="true">Ilustración</div>
+            <img class="illu" src="img/sin-clave.png" width="150" height="191" alt="">
             <div>
               <h3>Sin clave fiscal</h3>
               <p>Si no tenés clave fiscal o no asociaste el servicio eRECAUDA a tu clave fiscal, ingresá por esta opción.</p>
@@ -60,8 +60,8 @@
           <ds-button label="INGRESAR SIN CLAVE" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
           <p>Podés generar:</p>
           <ul class="checks">
-            <li>Un código QR para pagar con una billetera electrónica habilitada.</li>
-            <li>Una Boleta de Pago (BP) para imprimir y pagar en una entidad habilitada o de forma online en Provincia NET.</li>
+            <li>Un código QR para pagar con una <button class="linklike link" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</li>
+            <li>Una Boleta de Pago (BP) para imprimir y pagar en una <button class="linklike link" (click)="modal.set('pendiente')">entidad habilitada</button> o de forma online en <button class="linklike link" (click)="modal.set('provincia')">Provincia NET</button>.</li>
           </ul>
         </article>
       </section>
@@ -220,7 +220,7 @@
 </div>
 
 <!-- Modales -->
-<div class="overlay" *ngIf="modal()" (keydown.escape)="modal.set(null)">
+<div class="overlay" *ngIf="modal()" (keydown.escape)="cerrar()">
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
     <ng-container *ngIf="modal() === 'salir'">
       <h3 id="dialog-title">Salir</h3>
@@ -231,9 +231,46 @@
       </div>
     </ng-container>
 
-    <ng-container *ngIf="modal() === 'info' || modal() === 'pendiente'">
-      <h3 id="dialog-title">{{ modal() === 'info' ? 'Asociar Clave Fiscal' : 'Todavía no disponible' }}</h3>
-      <p>{{ modal() === 'info' ? 'El texto de esta explicación está pendiente de redacción.' : 'Esta sección no forma parte de esta versión del prototipo.' }}</p>
+    <ng-container *ngIf="modal() === 'info'">
+      <h3 id="dialog-title">Cómo asociar eRECAUDA a la clave fiscal</h3>
+      <img class="modal-img" src="img/arca.png" alt="ARCA, Agencia de Recaudación y Control Aduanero">
+      <ol>
+        <li>Accedé a la página de ARCA.</li>
+        <li>Presioná el botón <strong>"Acceso con clave fiscal"</strong>.</li>
+        <li>Ingresá tu clave fiscal y <strong>contraseña</strong>.</li>
+        <li>Tipeá <strong>eRECAUDA</strong> en el <strong>campo del buscador</strong>.</li>
+        <li>Seleccioná <strong>eRECAUDA</strong> y presioná continuar.</li>
+        <li>Seleccioná del listado la persona física o jurídica para la cual querés operar en <strong>eRECAUDA</strong> y luego presioná <strong>"Buscar"</strong>.</li>
+        <li>Seleccioná <strong>"Ministerio de Economía"</strong> → <strong>"Servicios Interactivos"</strong> → <strong>"eRECAUDA"</strong>.</li>
+      </ol>
+      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">ARCA</button><ds-button label="CERRAR" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+      <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="modal() === 'provincia'">
+      <h3 id="dialog-title">Cómo registrarse en Provincia Net</h3>
+      <img class="modal-img" src="img/provincia.png" alt="Provincia NET Pagos, pago online con débito">
+      <ol>
+        <li>Ingresá a ProvinciaNET.</li>
+        <li>Presioná en <strong>“Pagá ahora”</strong>.</li>
+        <li>Seleccioná <strong>“Registrate”</strong>.</li>
+        <li>Usá tu cuenta de Google o generá un usuario nuevo.</li>
+        <li>Si creaste un nuevo usuario completá los datos, confirmá el registro y generá la contraseña mediante el enlace que vas a recibir por correo.</li>
+      </ol>
+      <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">LINK EXTERNO</button><ds-button label="CERRAR" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+      <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="modal() === 'vep' || modal() === 'qr'">
+      <h3 id="dialog-title">Billeteras electrónicas habilitadas</h3>
+      <div class="alert alert--warning">Tené en cuenta que la lectura del QR debe realizarse desde la app de la billetera y no desde la cámara de fotos del teléfono inteligente.</div>
+      <img class="modal-img" [src]="'img/billeteras-' + modal() + '.png'" [alt]="'Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos, Fiwind' + (modal() === 'qr' ? ' y Sidom Pay' : '')">
+      <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+    </ng-container>
+
+    <ng-container *ngIf="modal() === 'pendiente'">
+      <h3 id="dialog-title">Todavía no disponible</h3>
+      <p>Esta sección no forma parte de esta versión del prototipo.</p>
       <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="modal.set(null)"></ds-button></div>
     </ng-container>
 

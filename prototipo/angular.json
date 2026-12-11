@@ -17,7 +17,8 @@
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.json",
-            "styles": ["../tokens.css", "src/styles.css"]
+            "styles": ["../tokens.css", "src/styles.css"],
+            "assets": [{ "glob": "**/*", "input": "src/img", "output": "img" }]
           },
           "configurations": {
             "production": { "optimization": true, "outputHashing": "all" }
