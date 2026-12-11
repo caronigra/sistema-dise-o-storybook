@@ -160,14 +160,25 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
 
 .hero img { order: -1; }
 .hero { justify-content: flex-start; }
-.ayuda__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
-.via { display: flex; flex-direction: column; gap: 12px; }
-.via h3 { margin: 0; font-size: 18px; font-weight: 500; }
-.via p { margin: 0; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-.chip { border: 1px solid #99c199; background: #f4fff4; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-.chip__nota { color: #5c636a; }
-.estado { min-height: 24px; color: #212529; font-size: 14px; }
-@media (max-width: 900px) { .ayuda__grid { grid-template-columns: 1fr; } }
 .via .icono { width: 48px; height: 48px; }
 .via svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.elegir { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+.via-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 16px; border: 1px solid #99c199; border-radius: 12px; background: #fff; color: #212529; font: inherit; cursor: pointer; }
+.via-btn:hover { background: #f4fff4; }
+.via-btn[aria-pressed="true"] { border: 2px solid #006400; padding: 15px; background: #f4fff4; }
+.via-btn .icono { margin-bottom: 8px; }
+.via-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.via-btn__t { font-size: 18px; font-weight: 500; }
+.via-btn__s { color: #5c636a; }
+.resultado { margin-top: 24px; padding-top: 24px; border-top: 1px solid #dfdfdf; }
+.resultado p { margin: 0 0 8px; }
+.resultado__tipo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.resultado__clave { color: #5c636a; font-size: 14px; }
+.resultado__t { font-size: 18px; font-weight: 500; }
+.resultado ol { margin: 8px 0 16px; padding-left: 24px; }
+.resultado li { margin: 8px 0; }
+.chips { margin-top: 8px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
+.chip { display: inline-block; border: 1px solid #99c199; background: #f4fff4; border-radius: 999px; padding: 4px 12px; font-size: 14px; margin: 0; }
+.resultado__tipo .chip { background: #006400; border-color: #006400; color: #fff; font-weight: 500; }

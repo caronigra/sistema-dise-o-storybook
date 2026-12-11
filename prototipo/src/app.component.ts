@@ -1,5 +1,6 @@
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DialogFocusDirective } from './dialog-focus.directive';
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
 
@@ -129,29 +130,25 @@ export class AppComponent {
     this.go('comprobante');
   }
 
-  buscar = '';
-  readonly billeteras = [
-    { nombre: 'Mercado Pago', vep: true }, { nombre: 'Cuenta DNI', vep: true }, { nombre: 'PVS', vep: true },
-    { nombre: 'Belo', vep: true }, { nombre: 'AL2', vep: true }, { nombre: 'ePagos', vep: true },
-    { nombre: 'Fiwind', vep: true }, { nombre: 'Sidom Pay', vep: false }
+  private readonly sanitizer = inject(DomSanitizer);
+  private svg(html: string): SafeHtml { return this.sanitizer.bypassSecurityTrustHtml(html); }
+  via = 'banco';
+  readonly vias: { id: string; icono: SafeHtml; titulo: string; sub: string }[] = [
+    { id: 'banco', icono: this.svg('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>'), titulo: 'Con mi banco', sub: 'Home banking' },
+    { id: 'celular', icono: this.svg('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'), titulo: 'Con mi celular', sub: 'Billetera electrónica' },
+    { id: 'entidad', icono: this.svg('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></svg>'), titulo: 'En persona', sub: 'Entidad habilitada' }
   ];
+  readonly detalle: Record<string, { id: string; comprobante: string; clave: string; encabezado: string; pasos: string[]; billeteras?: string[] }> = {
+    banco: { id: 'banco', comprobante: 'VEP', clave: 'Necesitás clave fiscal', encabezado: 'Generá un Volante Electrónico de Pago',
+      pasos: ['Ingresá con clave fiscal y generá el VEP.', 'Copiá el código o tenelo a mano.', 'Entrá al home banking de Banelco, Link o Interbanking.', 'Pagalo desde la sección de pagos.'] },
+    celular: { id: 'celular', comprobante: 'Código QR', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá un comprobante con código QR',
+      pasos: ['Elegí "Código QR" al generar el comprobante.', 'Abrí la app de tu billetera.', 'Escaneá el código desde la app, no con la cámara del teléfono.', 'Confirmá el pago.'],
+      billeteras: ['Mercado Pago', 'Cuenta DNI', 'PVS', 'Belo', 'AL2', 'ePagos', 'Fiwind', 'Sidom Pay (solo QR)'] },
+    entidad: { id: 'entidad', comprobante: 'Boleta de pago', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá una Boleta de Pago',
+      pasos: ['Elegí "Boleta de pago" al generar el comprobante.', 'Imprimila.', 'Pagala en una entidad habilitada, o en línea en Provincia NET.'] }
+  };
 
-  private normalizar(texto: string): string {
-    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  }
-
-  billeterasFiltradas() {
-    const q = this.normalizar(this.buscar);
-    return this.billeteras.filter(b => this.normalizar(b.nombre).includes(q));
-  }
-
-  mensajeBusqueda(): string {
-    if (!this.buscar.trim()) return '';
-    const r = this.billeterasFiltradas();
-    if (r.length === 0) return 'No encontramos esa billetera. Podés pagar desde tu banco o con una boleta.';
-    if (r.length === 1) return r[0].vep ? `${r[0].nombre}: podés pagar con VEP o con código QR.` : `${r[0].nombre}: podés pagar con código QR.`;
-    return `${r.length} billeteras coinciden.`;
-  }
+  viaActual() { return this.detalle[this.via]; }
 
   valorDe(event: Event): string { return (event.target as HTMLSelectElement).value; }
 }

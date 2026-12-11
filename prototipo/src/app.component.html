@@ -70,32 +70,27 @@
         </article>
       </section>
       <section class="ayuda" aria-labelledby="ayuda-titulo">
-        <h2 id="ayuda-titulo">¿Dónde podés pagar?</h2>
-        <div class="ayuda__grid">
-          <article class="via">
-            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg></span>
-            <h3>Desde tu banco</h3>
-            <p>Pagá el VEP online con el home banking de las redes <strong>Banelco, Link o Interbanking</strong>.</p>
-          </article>
-          <article class="via via--billeteras">
-            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
-            <h3>Desde una billetera</h3>
-            <p>Pagá con VEP o escaneando el código QR <strong>desde la app de la billetera</strong>.</p>
-            <ds-input label="Buscá tu billetera" content="label" size="M" [fullWidth]="true" [showSupportingText]="false" [value]="buscar" (valueChange)="buscar = $event"></ds-input>
-            <ul class="chips" aria-label="Billeteras habilitadas">
-              <li *ngFor="let b of billeterasFiltradas()" class="chip">{{ b.nombre }}<span *ngIf="!b.vep" class="chip__nota"> · solo QR</span></li>
-            </ul>
-            <p class="estado" role="status" aria-live="polite">{{ mensajeBusqueda() }}</p>
-          </article>
-          <article class="via">
-            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span>
-            <h3>En una entidad u online</h3>
-            <p>Imprimí la boleta y pagala en una <strong>entidad habilitada</strong>, o pagala online en <strong>Provincia NET</strong>.</p>
-            <div class="ayuda__links">
-              <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
-              <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
-            </div>
-          </article>
+        <h2 id="ayuda-titulo">¿Cómo querés pagar?</h2>
+        <div class="elegir" role="group" aria-labelledby="ayuda-titulo">
+          <button *ngFor="let v of vias" type="button" class="via-btn" [attr.aria-pressed]="via === v.id" (click)="via = v.id">
+            <span class="icono" [innerHTML]="v.icono"></span>
+            <span class="via-btn__t">{{ v.titulo }}</span>
+            <span class="via-btn__s">{{ v.sub }}</span>
+          </button>
+        </div>
+        <div class="resultado" role="status" aria-live="polite" *ngFor="let v of [viaActual()]">
+          <p class="resultado__tipo"><span class="chip">{{ v.comprobante }}</span> <span class="resultado__clave">{{ v.clave }}</span></p>
+          <p class="resultado__t">{{ v.encabezado }}</p>
+          <ol>
+            <li *ngFor="let p of v.pasos">{{ p }}</li>
+          </ol>
+          <ul class="chips" *ngIf="v.billeteras" aria-label="Billeteras habilitadas">
+            <li *ngFor="let b of v.billeteras" class="chip">{{ b }}</li>
+          </ul>
+          <div class="ayuda__links" *ngIf="v.id === 'entidad'">
+            <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
+            <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
+          </div>
         </div>
       </section>
     </ng-container>
