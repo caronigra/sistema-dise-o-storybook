@@ -105,7 +105,6 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
 .option__head { gap: 24px; }
 .option ds-button, .option ds-button button { display: flex; width: 100%; justify-content: center; }
 .more { display: flex; flex-wrap: wrap; column-gap: 16px; }
-.tag { display: inline-block; border: 1px solid #006400; color: #006400; border-radius: 999px; padding: 0 8px; font-size: 12px; line-height: 20px; white-space: nowrap; }
 .dialog:focus { outline: none; }
 /* Los botones de ingreso tienen que verse sin desplazarse */
 .header { padding-top: 12px; padding-bottom: 8px; }
