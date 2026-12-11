@@ -4,7 +4,12 @@ import { AfterViewInit, Directive, ElementRef, HostListener, OnDestroy, inject }
 @Directive({ selector: '[appDialogFocus]', standalone: true })
 export class DialogFocusDirective implements AfterViewInit, OnDestroy {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly previo = document.activeElement as HTMLElement | null;
+  private static opener: HTMLElement | null = null;
+
+  constructor() {
+    const a = document.activeElement as HTMLElement | null;
+    if (a && a !== document.body && !a.closest('.dialog')) DialogFocusDirective.opener = a;
+  }
 
   ngAfterViewInit(): void {
     this.el.tabIndex = -1;
@@ -26,6 +31,9 @@ export class DialogFocusDirective implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.previo?.isConnected) this.previo.focus();
+    setTimeout(() => {
+      const o = DialogFocusDirective.opener;
+      if (!document.querySelector('.dialog') && o?.isConnected) o.focus();
+    });
   }
 }

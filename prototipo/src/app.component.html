@@ -72,25 +72,11 @@
       <section class="ayuda" aria-labelledby="ayuda-titulo">
         <h2 id="ayuda-titulo">¿Cómo querés pagar?</h2>
         <div class="elegir" role="group" aria-labelledby="ayuda-titulo">
-          <button *ngFor="let v of vias" type="button" class="via-btn" [attr.aria-pressed]="via === v.id" (click)="via = v.id">
+          <button *ngFor="let v of vias" type="button" class="via-btn" aria-haspopup="dialog" (click)="via = v.id; modal.set('via')">
             <span class="icono" [innerHTML]="v.icono"></span>
             <span class="via-btn__t">{{ v.titulo }}</span>
             <span class="via-btn__s">{{ v.sub }}</span>
           </button>
-        </div>
-        <div class="resultado" role="status" aria-live="polite" *ngFor="let v of [viaActual()]">
-          <p class="resultado__tipo"><span class="chip">{{ v.comprobante }}</span> <span class="resultado__clave">{{ v.clave }}</span></p>
-          <p class="resultado__t">{{ v.encabezado }}</p>
-          <ol>
-            <li *ngFor="let p of v.pasos">{{ p }}</li>
-          </ol>
-          <ul class="chips" *ngIf="v.billeteras" aria-label="Billeteras habilitadas">
-            <li *ngFor="let b of v.billeteras" class="chip">{{ b }}</li>
-          </ul>
-          <div class="ayuda__links" *ngIf="v.id === 'entidad'">
-            <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
-            <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
-          </div>
         </div>
       </section>
     </ng-container>
@@ -249,7 +235,7 @@
 
 <!-- Modales -->
 <div class="overlay" *ngIf="modal()" (keydown.escape)="cerrar()">
-  <div class="dialog" appDialogFocus role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
+  <div class="dialog" *ngFor="let m of [modal()]" appDialogFocus role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
     <ng-container *ngIf="modal() === 'salir'">
       <h3 id="dialog-title">Salir</h3>
       <p>¿Está seguro que desea salir?</p>
@@ -273,6 +259,25 @@
       </ol>
       <div class="actions"><button class="linklike link" (click)="aviso = 'Los enlaces externos están deshabilitados en el prototipo.'">ARCA</button><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
       <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
+    </ng-container>
+
+    <ng-container *ngIf="modal() === 'via'">
+      <ng-container *ngFor="let v of [viaActual()]">
+        <h3 id="dialog-title">{{ v.titulo }}</h3>
+        <p class="resultado__tipo"><span class="chip">{{ v.comprobante }}</span> <span class="resultado__clave">{{ v.clave }}</span></p>
+        <p class="resultado__t">{{ v.encabezado }}</p>
+        <ol>
+          <li *ngFor="let p of v.pasos">{{ p }}</li>
+        </ol>
+        <ul class="chips" *ngIf="v.billeteras" aria-label="Billeteras habilitadas">
+          <li *ngFor="let b of v.billeteras" class="chip">{{ b }}</li>
+        </ul>
+        <div class="ayuda__links" *ngIf="v.id === 'entidad'">
+          <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
+          <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
+        </div>
+        <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
+      </ng-container>
     </ng-container>
 
     <ng-container *ngIf="modal() === 'provincia'">

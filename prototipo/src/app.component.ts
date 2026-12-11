@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
-type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'pendiente';
+type Modal = null | 'concepto' | 'salir' | 'info' | 'via' | 'provincia' | 'pendiente';
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
 
 const EJEMPLO = {
@@ -138,13 +138,13 @@ export class AppComponent {
     { id: 'celular', icono: this.svg('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'), titulo: 'Con mi celular', sub: 'Billetera electrónica' },
     { id: 'entidad', icono: this.svg('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M10 20v-6h4v6"/></svg>'), titulo: 'En persona', sub: 'Entidad habilitada' }
   ];
-  readonly detalle: Record<string, { id: string; comprobante: string; clave: string; encabezado: string; pasos: string[]; billeteras?: string[] }> = {
-    banco: { id: 'banco', comprobante: 'VEP', clave: 'Necesitás clave fiscal', encabezado: 'Generá un Volante Electrónico de Pago',
+  readonly detalle: Record<string, { id: string; titulo: string; comprobante: string; clave: string; encabezado: string; pasos: string[]; billeteras?: string[] }> = {
+    banco: { id: 'banco', titulo: 'Con mi banco', comprobante: 'VEP', clave: 'Necesitás clave fiscal', encabezado: 'Generá un Volante Electrónico de Pago',
       pasos: ['Ingresá con clave fiscal y generá el VEP.', 'Copiá el código o tenelo a mano.', 'Entrá al home banking de Banelco, Link o Interbanking.', 'Pagalo desde la sección de pagos.'] },
-    celular: { id: 'celular', comprobante: 'Código QR', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá un comprobante con código QR',
+    celular: { id: 'celular', titulo: 'Con mi celular', comprobante: 'Código QR', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá un comprobante con código QR',
       pasos: ['Elegí "Código QR" al generar el comprobante.', 'Abrí la app de tu billetera.', 'Escaneá el código desde la app, no con la cámara del teléfono.', 'Confirmá el pago.'],
       billeteras: ['Mercado Pago', 'Cuenta DNI', 'PVS', 'Belo', 'AL2', 'ePagos', 'Fiwind', 'Sidom Pay (solo QR)'] },
-    entidad: { id: 'entidad', comprobante: 'Boleta de pago', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá una Boleta de Pago',
+    entidad: { id: 'entidad', titulo: 'En persona', comprobante: 'Boleta de pago', clave: 'Sirve con o sin clave fiscal', encabezado: 'Generá una Boleta de Pago',
       pasos: ['Elegí "Boleta de pago" al generar el comprobante.', 'Imprimila.', 'Pagala en una entidad habilitada, o en línea en Provincia NET.'] }
   };
 

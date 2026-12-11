@@ -166,7 +166,7 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
 .elegir { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
 .via-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 16px; border: 1px solid #99c199; border-radius: 12px; background: #fff; color: #212529; font: inherit; cursor: pointer; }
 .via-btn:hover { background: #f4fff4; }
-.via-btn[aria-pressed="true"] { border: 2px solid #006400; padding: 15px; background: #f4fff4; }
+.via-btn:focus-visible { outline: 2px solid #006400; outline-offset: 2px; }
 .via-btn .icono { margin-bottom: 8px; }
 .via-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .via-btn__t { font-size: 18px; font-weight: 500; }
@@ -182,3 +182,5 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
 .chip { display: inline-block; border: 1px solid #99c199; background: #f4fff4; border-radius: 999px; padding: 4px 12px; font-size: 14px; margin: 0; }
 .resultado__tipo .chip { background: #006400; border-color: #006400; color: #fff; font-weight: 500; }
+.dialog .resultado__tipo, .dialog .resultado__t { margin: 0; }
+.dialog .chips { margin: 0; }
