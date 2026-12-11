@@ -34,17 +34,17 @@
       <section class="cards">
         <article class="option">
           <div class="option__head">
-            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span>
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
             <div>
               <h2>Con clave fiscal</h2>
               <p>Si ya asociaste eRECAUDA a tu clave fiscal.</p>
             </div>
           </div>
           <ul class="opciones" aria-label="Qué podés hacer">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg><span><strong>Volante Electrónico de Pago (VEP)</strong><span class="sub">Para pagar online a través de redes como Banelco, Link o Interbanking o las siguientes <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('vep')">billeteras para pago de VEPs</button>.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span><strong>Código QR</strong><span class="sub">Para pagar con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"/><path d="M9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Para pagar de manera presencial en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="abrirEntidades()">una entidad habilitada</button> o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Para generar un comprobante nuevo a partir de uno anterior.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></svg><span><strong>Volante Electrónico de Pago (VEP)</strong><span class="sub">Para pagar online a través de redes como Banelco, Link o Interbanking o las siguientes <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('vep')">billeteras para pago de VEPs</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Para pagar con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Para pagar de manera presencial en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="abrirEntidades()">una entidad habilitada</button> o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Para generar un comprobante nuevo a partir de uno anterior.</span></span></li>
           </ul>
           <div class="option__foot">
             <ds-button label="Ingresar con clave" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
@@ -53,15 +53,15 @@
         </article>
         <article class="option">
           <div class="option__head">
-            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+            <span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg></span>
             <div>
               <h2>Sin clave fiscal</h2>
               <p>Si no tenés clave fiscal o todavía no asociaste eRECAUDA.</p>
             </div>
           </div>
           <ul class="opciones" aria-label="Qué podés hacer">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg><span><strong>Código QR</strong><span class="sub">Para pagar con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</span></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14z"/><path d="M9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Para pagar de manera presencial en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="abrirEntidades()">una entidad habilitada</button> o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span><strong>Código QR</strong><span class="sub">Para pagar con una <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('qr')">billetera electrónica habilitada</button>.</span></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><span><strong>Boleta de pago (BP)</strong><span class="sub">Para pagar de manera presencial en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="abrirEntidades()">una entidad habilitada</button> o de forma online en <button type="button" class="linklike link" aria-haspopup="dialog" (click)="modal.set('provincia')">Provincia NET</button>.</span></span></li>
           </ul>
           <div class="option__foot">
             <ds-button variant="tertiary" label="Ingresar sin clave" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>

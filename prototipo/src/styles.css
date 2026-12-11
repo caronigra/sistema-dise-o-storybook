@@ -44,6 +44,7 @@ svg { width: 24px; height: 24px; fill: currentColor; flex: 0 0 auto; }
 .opciones { list-style: none; margin: 0; padding: 0; }
 .opciones li { display: flex; gap: var(--ds-token-spacing-16); padding: var(--ds-token-spacing-16) 0; line-height: var(--ds-token-font-line-height-20); border-top: 1px solid var(--ds-token-color-border-subtle); }
 .opciones svg { color: var(--ds-token-palette-brand-erecauda-green-500); }
+.icono svg, .opciones svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .opciones strong { display: block; font-weight: var(--ds-token-font-weight-500); }
 .sub { display: block; color: var(--ds-token-color-text-subtle-default); }
 .option__foot { margin-top: auto; }
