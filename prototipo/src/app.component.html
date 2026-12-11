@@ -137,7 +137,7 @@
 
         <section class="card card--inline" *ngIf="!concepto">
           <h2>Concepto a pagar*</h2>
-          <ds-button label="Agregar concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
+          <ds-button variant="secondary" label="Agregar concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
         </section>
       </ng-container>
 
@@ -168,7 +168,7 @@
       <p class="alert alert--error" role="alert" *ngIf="aviso">{{ aviso }}</p>
 
       <div class="actions" *ngIf="screen() === 'datos'">
-        <ds-button variant="secondary" label="Continuar" [showIcon]="false" size="L" (clicked)="continuar()"></ds-button>
+        <ds-button variant="primary" label="Continuar" [showIcon]="false" size="L" (clicked)="continuar()"></ds-button>
       </div>
 
       <ng-container *ngIf="screen() === 'pago'">
