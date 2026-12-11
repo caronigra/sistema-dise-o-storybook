@@ -3,30 +3,30 @@
 </div>
 
 <div class="page">
-  <header class="header">
-    <h1>eRECAUDA</h1>
-    <p>Sistema de Recaudación de la Administración Pública Nacional</p>
+  <header class="topbar">
+    <button class="logo" (click)="screen() === 'home' ? null : modal.set('salir')">
+      <span class="logo__name">eRECAUDA</span>
+      <span class="logo__desc">Sistema de Recaudación de la Administración Pública Nacional</span>
+    </button>
+    <nav class="nav" aria-label="Principal">
+      <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
+      <button *ngIf="screen() !== 'home'" class="nav__item nav__item--on" (click)="reset('datos')">Generar Comprobante</button>
+      <button class="nav__item" (click)="modal.set('pendiente')">Ayuda</button>
+      <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
+      <span class="nav__spacer"></span>
+      <ng-container *ngIf="screen() !== 'home'">
+        <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo Comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
+        <span class="user">Anónimo <button class="linklike" (click)="modal.set('salir')">Salir</button></span>
+      </ng-container>
+    </nav>
   </header>
-
-  <nav class="nav" aria-label="Principal">
-    <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
-    <button *ngIf="screen() !== 'home'" class="nav__item nav__item--on" (click)="reset('datos')">Generar Comprobante</button>
-    <button class="nav__item" (click)="modal.set('pendiente')">Ayuda</button>
-    <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
-    <span class="nav__spacer"></span>
-    <ng-container *ngIf="screen() !== 'home'">
-      <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo Comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
-      <span class="user">Anónimo <button class="linklike" (click)="modal.set('salir')">Salir</button></span>
-    </ng-container>
-  </nav>
 
   <main class="body">
     <!-- Inicio -->
     <ng-container *ngIf="screen() === 'home'">
       <section class="hero">
-        <img src="img/hero.png" width="160" height="163" alt="">
         <div>
-          <h2 class="brand">Generá tu comprobante de pago</h2>
+          <h1 class="brand">Generá tu comprobante de pago</h1>
           <p class="lead">Pagá tus obligaciones con organismos del Estado Nacional. Elegí cómo ingresar.</p>
         </div>
       </section>
@@ -73,7 +73,7 @@
     </ng-container>
 
     <div class="content" *ngIf="screen() !== 'home'">
-      <h2 class="title">Generar Comprobante de Pago</h2>
+      <h1 class="title">Generar Comprobante de Pago</h1>
       <ol class="steps" *ngIf="screen() !== 'comprobante'">
         <li [class.on]="screen() === 'datos'" [attr.aria-current]="screen() === 'datos' ? 'step' : null">Completar Datos</li>
         <li [class.on]="screen() === 'pago'" [attr.aria-current]="screen() === 'pago' ? 'step' : null">Medios de Pago</li>
