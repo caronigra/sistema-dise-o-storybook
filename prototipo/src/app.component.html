@@ -72,7 +72,7 @@
       <section class="ayuda" aria-labelledby="ayuda-titulo">
         <h2 id="ayuda-titulo">¿Cómo querés pagar?</h2>
         <div class="elegir" role="group" aria-labelledby="ayuda-titulo">
-          <button *ngFor="let v of vias" type="button" class="via-btn" aria-haspopup="dialog" (click)="via = v.id; modal.set('via')">
+          <button *ngFor="let v of vias" type="button" class="via-btn" aria-haspopup="dialog" (click)="modal.set(v.modal)">
             <span class="icono" [innerHTML]="v.icono"></span>
             <span class="via-btn__t">{{ v.titulo }}</span>
             <span class="via-btn__s">{{ v.sub }}</span>
@@ -261,23 +261,11 @@
       <p class="support" role="status" *ngIf="aviso">{{ aviso }}</p>
     </ng-container>
 
-    <ng-container *ngIf="modal() === 'via'">
-      <ng-container *ngFor="let v of [viaActual()]">
-        <h3 id="dialog-title">{{ v.titulo }}</h3>
-        <p class="resultado__tipo"><span class="chip">{{ v.comprobante }}</span> <span class="resultado__clave">{{ v.clave }}</span></p>
-        <p class="resultado__t">{{ v.encabezado }}</p>
-        <ol>
-          <li *ngFor="let p of v.pasos">{{ p }}</li>
-        </ol>
-        <ul class="chips" *ngIf="v.billeteras" aria-label="Billeteras habilitadas">
-          <li *ngFor="let b of v.billeteras" class="chip">{{ b }}</li>
-        </ul>
-        <div class="ayuda__links" *ngIf="v.id === 'entidad'">
-          <button class="linklike link" (click)="modal.set('pendiente')">Ver entidades habilitadas</button>
-          <button class="linklike link" (click)="modal.set('provincia')">Cómo registrarte en Provincia NET</button>
-        </div>
-        <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
-      </ng-container>
+    <ng-container *ngIf="modal() === 'vep' || modal() === 'qr'">
+      <h3 id="dialog-title">Billeteras electrónicas habilitadas</h3>
+      <div class="alert alert--warning">Tené en cuenta que la lectura del QR debe realizarse desde la app de la billetera y no desde la cámara de fotos del teléfono inteligente.</div>
+      <img class="modal-img" [src]="'img/billeteras-' + modal() + '.png'" width="498" height="230" [alt]="'Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos, Fiwind' + (modal() === 'qr' ? ' y Sidom Pay' : '')">
+      <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
     </ng-container>
 
     <ng-container *ngIf="modal() === 'provincia'">

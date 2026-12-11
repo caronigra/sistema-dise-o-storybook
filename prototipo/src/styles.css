@@ -184,3 +184,4 @@ thead th { background: #cce0cc; color: #001400; font-size: 16px; border-bottom: 
 .resultado__tipo .chip { background: #006400; border-color: #006400; color: #fff; font-weight: 500; }
 .dialog .resultado__tipo, .dialog .resultado__t { margin: 0; }
 .dialog .chips { margin: 0; }
+.dialog .alert { margin: 0; }
