@@ -2,7 +2,7 @@ import { DialogFocusDirective } from './dialog-focus.directive';
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
-import { PrSelectComponent } from './pr-select.component';
+import { PrGroup, PrSelectComponent } from './pr-select.component';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
 type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'entidades' | 'pendiente';
@@ -51,6 +51,21 @@ export class AppComponent {
     '305 - Jefatura de Gabinete de Ministros', '310 - Ministerio de Salud',
   ];
 
+  // Conceptos según Figma (eRECAUDA, nodo 12619:315). Se muestran en mayúsculas como en Figma.
+  readonly conceptos: PrGroup[] = [
+    { label: 'BORDEREAUXS', items: ['ALTERNATIVA TEATRAL', 'BORDEREAUX BOLETERÍA TNC EFECTIVO', 'BORDEREAUX COMODATO', 'BORDEREAUX BPORCENTAJE'] },
+    { label: 'INGRESOS VARIOS', items: ['BAR', 'BOUTIQUE', 'USO DE ESPACIO'] },
+    { label: 'MULTAS Y PENALIDADES', items: ['MULTAS CONTRATACIÓN DIRECTA', 'MULTAS LICITACIÓN PRIVADA', 'MULTAS LICITACIÓN PÚBLICA'] },
+  ];
+  readonly monedas = ['ARS'];
+  readonly paises = ['Argentina'];
+  readonly provincias = ['Buenos Aires', 'Ciudad Autónoma de Buenos Aires'];
+  readonly localidades = ['Ciudad Autónoma de Buenos Aires', 'La Plata'];
+  conceptoSel = '';
+  conceptoGrupo = '';
+  moneda = 'ARS'; pais = 'Argentina'; provincia = 'Buenos Aires'; localidad = 'Ciudad Autónoma de Buenos Aires';
+  archivoError = '';
+
   form = { ...VACIO };
   importe = '';
   concepto = false;
@@ -80,6 +95,7 @@ export class AppComponent {
     this.form = { ...VACIO };
     this.importe = '';
     this.concepto = false;
+    this.conceptoSel = ''; this.conceptoGrupo = '';
     this.archivos = [];
     this.periodos = [];
     this.noRobot = false;
@@ -115,8 +131,10 @@ export class AppComponent {
   abrirConcepto(): void {
     this.intento = false;
     this.version++;
+    this.archivoError = '';
     if (!this.concepto) {
       this.importe = '';
+      this.conceptoSel = ''; this.conceptoGrupo = '';
       this.archivos = [];
       this.periodos = [];
     }
@@ -128,14 +146,25 @@ export class AppComponent {
 
   confirmarConcepto(): void {
     this.intento = true;
-    if (!this.importeValido()) return;
+    if (!this.conceptoSel || !this.importeValido()) {
+      setTimeout(() => document.querySelector<HTMLElement>('.dialog [aria-invalid="true"]')?.focus());
+      return;
+    }
     this.concepto = true;
     this.aviso = '';
     this.intento = false;
     this.modal.set(null);
   }
 
-  agregarArchivo(): void { this.archivos = [...this.archivos, `documento-de-ejemplo-${this.archivos.length + 1}.pdf`]; }
+  // Solo se guarda el nombre: en el prototipo no se sube nada.
+  agregarArchivos(files: FileList | null): void {
+    this.archivoError = '';
+    Array.from(files ?? []).forEach(f => {
+      if (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf')) { this.archivoError = `“${f.name}” no es un PDF.`; }
+      else if (f.size > 10 * 1024 * 1024) { this.archivoError = `“${f.name}” supera los 10 MB.`; }
+      else { this.archivos = [...this.archivos, f.name]; }
+    });
+  }
   quitarArchivo(i: number): void { this.archivos = this.archivos.filter((_, n) => n !== i); }
 
   agregarPeriodo(): void {

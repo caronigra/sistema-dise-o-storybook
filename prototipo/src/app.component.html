@@ -125,11 +125,11 @@
           <h2>Entidades</h2>
           <div class="row">
             <div>
-              <pr-select label="Entidad Receptora de Fondos*" [options]="organismos" [value]="form.receptora" [error]="intento && !form.receptora" describedBy="ayuda-rec" (valueChange)="form.receptora = $event"></pr-select>
+              <pr-select [searchable]="true" label="Entidad Receptora de Fondos*" [options]="organismos" [value]="form.receptora" [error]="intento && !form.receptora" describedBy="ayuda-rec" (valueChange)="form.receptora = $event"></pr-select>
               <p class="support" [class.support--error]="intento && !form.receptora" id="ayuda-rec">{{ intento && !form.receptora ? 'Seleccioná la entidad que recibe los fondos' : 'Es el organismo que recibirá los fondos' }}</p>
             </div>
             <div>
-              <pr-select label="Entidad Ordenante*" [options]="organismos" [value]="form.ordenante" [error]="intento && !form.ordenante" describedBy="ayuda-ord" (valueChange)="form.ordenante = $event"></pr-select>
+              <pr-select [searchable]="true" label="Entidad Ordenante*" [options]="organismos" [value]="form.ordenante" [error]="intento && !form.ordenante" describedBy="ayuda-ord" (valueChange)="form.ordenante = $event"></pr-select>
               <p class="support" [class.support--error]="intento && !form.ordenante" id="ayuda-ord">{{ intento && !form.ordenante ? 'Seleccioná la entidad que dio la instrucción de pago' : 'Es el organismo que dio la instrucción de realizar el pago' }}</p>
             </div>
           </div>
@@ -159,7 +159,7 @@
           <thead><tr><th *ngIf="screen() === 'datos'"><span class="sr">Acciones</span></th><th>Concepto</th><th>Subconcepto</th><th class="num">Importe</th></tr></thead>
           <tbody><tr>
             <td *ngIf="screen() === 'datos'"><button class="linklike" (click)="concepto = false">Quitar</button> <button class="linklike" (click)="abrirConcepto()">Editar</button></td>
-            <td>CONCEPTO DE EJEMPLO</td><td>SUBCONCEPTO DE EJEMPLO</td><td class="num">{{ importeTexto() }}</td>
+            <td>{{ conceptoGrupo }}</td><td>{{ conceptoSel }}</td><td class="num">{{ importeTexto() }}</td>
           </tr></tbody>
           <tfoot><tr><td *ngIf="screen() === 'datos'"></td><td></td><th>TOTAL</th><th class="num">{{ importeTexto() }}</th></tr></tfoot>
         </table>
@@ -198,7 +198,7 @@
             <dt>Identificador:</dt><dd>000000000000</dd>
             <dt>Generado por el Usuario:</dt><dd>{{ form.obligado }}<br>{{ nombre(form.obligado) }}</dd>
             <dt>Importe a pagar:</dt><dd>{{ importeTexto() }}</dd>
-            <dt>Concepto a pagar:</dt><dd>CONCEPTO DE EJEMPLO</dd>
+            <dt>Concepto a pagar:</dt><dd>{{ conceptoSel }}</dd>
           </dl>
           <ng-container *ngIf="medio === 'qr'">
             <p><strong>Para efectuar el pago ingrese a una billetera electrónica de una entidad habilitada y escanee el código QR</strong></p>
@@ -223,7 +223,7 @@
 <div class="overlay" *ngIf="modal()" (keydown.escape)="cerrar()">
   <div class="dialog" *ngFor="let m of [modal()]" appDialogFocus role="dialog" aria-modal="true" aria-labelledby="dialog-title" [class.dialog--wide]="modal() === 'concepto'">
     <ng-container *ngIf="modal() === 'salir'">
-      <h3 id="dialog-title">Salir</h3>
+      <h2 id="dialog-title">Salir</h2>
       <p>¿Está seguro que desea salir?</p>
       <div class="actions">
         <ds-button variant="tertiary" label="Cancelar" [showIcon]="false" (clicked)="modal.set(null)"></ds-button>
@@ -232,7 +232,7 @@
     </ng-container>
 
     <ng-container *ngIf="modal() === 'info'">
-      <h3 id="dialog-title">Cómo asociar eRECAUDA a la clave fiscal</h3>
+      <h2 id="dialog-title">Cómo asociar eRECAUDA a la clave fiscal</h2>
       <img class="modal-img" src="img/arca.png" alt="ARCA, Agencia de Recaudación y Control Aduanero">
       <ol>
         <li>Accedé a la página de ARCA.</li>
@@ -248,14 +248,14 @@
     </ng-container>
 
     <ng-container *ngIf="modal() === 'vep' || modal() === 'qr'">
-      <h3 id="dialog-title">Billeteras electrónicas habilitadas</h3>
+      <h2 id="dialog-title">Billeteras electrónicas habilitadas</h2>
       <div class="alert alert--warning">Tené en cuenta que la lectura del QR debe realizarse desde la app de la billetera y no desde la cámara de fotos del teléfono inteligente.</div>
       <img class="modal-img" [src]="'img/billeteras-' + modal() + '.png'" width="498" height="230" [alt]="'Mercado Pago, Cuenta DNI, PVS, Belo, AL2, ePagos, Fiwind' + (modal() === 'qr' ? ' y Sidom Pay' : '')">
       <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="cerrar()"></ds-button></div>
     </ng-container>
 
     <ng-container *ngIf="modal() === 'entidades'">
-      <h3 id="dialog-title">Entidades habilitadas</h3>
+      <h2 id="dialog-title">Entidades habilitadas</h2>
       <div class="tabs" role="tablist" aria-label="Tipo de entidad">
         <button type="button" role="tab" id="tab-bancarias" class="tab" aria-controls="panel-entidades" [attr.aria-selected]="tabEntidad() === 'bancarias'" [attr.tabindex]="tabEntidad() === 'bancarias' ? 0 : -1" (click)="tabEntidad.set('bancarias')" (keydown)="teclaTab($event)">Entidades bancarias</button>
         <button type="button" role="tab" id="tab-nobancarias" class="tab" aria-controls="panel-entidades" [attr.aria-selected]="tabEntidad() === 'nobancarias'" [attr.tabindex]="tabEntidad() === 'nobancarias' ? 0 : -1" (click)="tabEntidad.set('nobancarias')" (keydown)="teclaTab($event)">Entidades no bancarias</button>
@@ -267,7 +267,7 @@
     </ng-container>
 
     <ng-container *ngIf="modal() === 'provincia'">
-      <h3 id="dialog-title">Cómo registrarse en Provincia Net</h3>
+      <h2 id="dialog-title">Cómo registrarse en Provincia Net</h2>
       <img class="modal-img" src="img/provincia.png" alt="Provincia NET Pagos, pago online con débito">
       <ol>
         <li>Ingresá a ProvinciaNET.</li>
@@ -281,63 +281,88 @@
     </ng-container>
 
     <ng-container *ngIf="modal() === 'pendiente'">
-      <h3 id="dialog-title">Todavía no disponible</h3>
+      <h2 id="dialog-title">Todavía no disponible</h2>
       <p>Esta sección no forma parte de esta versión del prototipo.</p>
       <div class="actions"><ds-button label="Cerrar" [showIcon]="false" (clicked)="modal.set(null)"></ds-button></div>
     </ng-container>
 
     <ng-container *ngIf="modal() === 'concepto'">
-      <h3 id="dialog-title">Seleccionar Concepto a Pagar</h3>
-      <label class="field"><span>Seleccionar Concepto*</span><select><option>CONCEPTO DE EJEMPLO</option></select></label>
-      <section class="card">
-        <h4>Importe a pagar</h4>
-        <div class="row">
-          <label class="field"><span>Moneda de Pago*</span><select><option>ARS</option></select></label>
-          <div *ngFor="let v of [version]">
-            <ds-input label="Monto a Pagar*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="importe" [state]="estado(importeValido(), importe)" (valueChange)="importe = $event"></ds-input>
-            <p class="support" [class.support--error]="estado(importeValido(), importe) === 'error'">Solo números, sin puntos</p>
+      <div class="dialog__head">
+        <h2 id="dialog-title">Seleccionar concepto a pagar</h2>
+        <button type="button" class="icon-btn" aria-label="Cerrar sin guardar" (click)="modal.set(null)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </div>
+      <p class="hint">Los campos con asterisco (*) son obligatorios.</p>
+      <div class="dialog__body">
+        <div>
+          <pr-select [searchable]="true" label="Seleccionar concepto*" [groups]="conceptos" [value]="conceptoSel" [error]="intento && !conceptoSel" describedBy="ayuda-concepto" (valueChange)="conceptoSel = $event" (groupChange)="conceptoGrupo = $event"></pr-select>
+          <p class="support" id="ayuda-concepto" [class.support--error]="intento && !conceptoSel">{{ intento && !conceptoSel ? 'Seleccioná un concepto' : 'Tipeá las primeras letras para buscar' }}</p>
+        </div>
+
+        <section class="card card--modal" aria-labelledby="t-importe">
+          <h3 id="t-importe">Importe a pagar</h3>
+          <div class="row">
+            <pr-select label="Moneda de pago*" [options]="monedas" [value]="moneda" (valueChange)="moneda = $event"></pr-select>
+            <div *ngFor="let v of [version]">
+              <ds-input label="Monto a pagar*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="importe" [state]="estado(importeValido(), importe)" (valueChange)="importe = $event"></ds-input>
+              <p class="support" [class.support--error]="estado(importeValido(), importe) === 'error'">{{ estado(importeValido(), importe) === 'error' ? 'Ingresá un importe mayor a 0, solo números y sin puntos' : 'Solo números, sin puntos' }}</p>
+            </div>
           </div>
+        </section>
+
+        <section class="card card--modal" aria-labelledby="t-norma">
+          <h3 id="t-norma">Norma de respaldo</h3>
+          <div class="row row--3">
+            <ds-input label="Tipo de norma" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+            <ds-input label="Nro. de norma" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+            <ds-input label="Año" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+          </div>
+        </section>
+
+        <section class="card card--modal" aria-labelledby="t-doc">
+          <h3 id="t-doc">Documento de instrucción</h3>
+          <div class="row row--3">
+            <ds-input label="Tipo de documento" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+            <ds-input label="Nro. de documento" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+            <ds-input label="Año" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+          </div>
+          <div class="upload" (dragover)="$event.preventDefault()" (drop)="$event.preventDefault(); agregarArchivos($any($event).dataTransfer.files)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            <p id="ayuda-archivo"><span>Seleccioná un archivo o arrastralo acá</span><small>Solo archivos PDF de hasta 10 MB</small></p>
+            <input #fileInput type="file" accept="application/pdf,.pdf" multiple hidden (change)="agregarArchivos(fileInput.files); fileInput.value = ''">
+            <ds-button variant="secondary" label="Seleccionar archivo" [showIcon]="false" (clicked)="fileInput.click()"></ds-button>
+          </div>
+          <p class="support support--error" role="alert" *ngIf="archivoError">{{ archivoError }}</p>
+          <ul class="files" *ngIf="archivos.length" aria-label="Archivos adjuntos">
+            <li *ngFor="let a of archivos; let i = index"><span>{{ a }}</span><button type="button" class="icon-btn" [attr.aria-label]="'Quitar ' + a" (click)="quitarArchivo(i)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button></li>
+          </ul>
+        </section>
+
+        <section class="card card--modal" aria-labelledby="t-datos">
+          <h3 id="t-datos">Datos específicos*</h3>
+          <div class="row row--2">
+            <pr-select label="País*" [options]="paises" [value]="pais" (valueChange)="pais = $event"></pr-select>
+            <pr-select [searchable]="true" label="Provincia*" [options]="provincias" [value]="provincia" (valueChange)="provincia = $event"></pr-select>
+            <pr-select [searchable]="true" label="Localidad*" [options]="localidades" [value]="localidad" (valueChange)="localidad = $event"></pr-select>
+            <ds-input label="Dirección" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false"></ds-input>
+          </div>
+          <div class="period-head">
+            <h4 id="t-periodo">Periodo</h4>
+            <ds-button variant="tertiary" size="S" label="Agregar periodo" [showIcon]="false" (clicked)="agregarPeriodo()"></ds-button>
+          </div>
+          <div class="tbl"><table aria-labelledby="t-periodo">
+            <thead><tr><th scope="col">Mes</th><th scope="col">Año</th><th scope="col">Número</th><th scope="col">Fecha de pago</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead>
+            <tbody>
+              <tr *ngFor="let p of periodos; let i = index"><td>{{ p.mes }}</td><td>{{ p.anio }}</td><td>{{ p.numero }}</td><td>{{ p.fecha }}</td><td><button type="button" class="linklike link" [attr.aria-label]="'Eliminar período ' + p.mes + '/' + p.anio" (click)="quitarPeriodo(i)">Eliminar</button></td></tr>
+              <tr *ngIf="!periodos.length"><td colspan="5">Todavía no cargaste períodos</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <div class="obs">
+          <label for="obs-texto">Observaciones</label>
+          <textarea id="obs-texto" rows="4" placeholder="Ingresá un texto"></textarea>
         </div>
-      </section>
-      <section class="card">
-        <h4>Norma de Respaldo</h4>
-        <div class="row">
-          <label class="field"><span>Tipo de Norma</span><input value="Decreto"></label>
-          <label class="field"><span>Nro. de Norma</span><input value="00000"></label>
-          <label class="field"><span>Año</span><input value="2026"></label>
-        </div>
-      </section>
-      <section class="card">
-        <h4>Documento de Instrucción</h4>
-        <div class="row">
-          <label class="field"><span>Tipo de Documento</span><input value="Informe"></label>
-          <label class="field"><span>Nro. de Documento</span><input value="00000"></label>
-          <label class="field"><span>Año</span><input value="2026"></label>
-        </div>
-        <div class="upload">
-          <span>Adjuntar archivo (simulado: no se sube nada)</span>
-          <ds-button variant="secondary" label="Seleccionar archivo" [showIcon]="false" (clicked)="agregarArchivo()"></ds-button>
-        </div>
-        <p class="file" *ngFor="let a of archivos; let i = index">{{ a }} <button class="linklike" (click)="quitarArchivo(i)">Quitar</button></p>
-      </section>
-      <section class="card">
-        <h4>Datos Específicos*</h4>
-        <div class="row">
-          <label class="field"><span>País*</span><select><option>Argentina</option></select></label>
-          <label class="field"><span>Provincia*</span><select><option>Buenos Aires</option></select></label>
-          <label class="field"><span>Localidad*</span><select><option>Localidad de ejemplo</option></select></label>
-          <label class="field"><span>Dirección</span><input value="Calle Falsa 123"></label>
-        </div>
-        <div class="period-head"><strong>Periodo</strong><button class="linklike" (click)="agregarPeriodo()">+ Agregar Periodo</button></div>
-        <table>
-          <thead><tr><th>Mes</th><th>Año</th><th>Número</th><th>Fecha de Pago</th><th><span class="sr">Acciones</span></th></tr></thead>
-          <tbody>
-            <tr *ngFor="let p of periodos; let i = index"><td>{{ p.mes }}</td><td>{{ p.anio }}</td><td>{{ p.numero }}</td><td>{{ p.fecha }}</td><td><button class="linklike" (click)="quitarPeriodo(i)">Eliminar</button></td></tr>
-            <tr *ngIf="!periodos.length"><td colspan="5">Sin periodos cargados</td></tr>
-          </tbody>
-        </table>
-      </section>
-      <label class="obs"><strong>Observaciones</strong><textarea rows="4" placeholder="Ingrese Texto"></textarea></label>
+      </div>
       <div class="actions">
         <ds-button variant="secondary" label="Cancelar" [showIcon]="false" size="L" (clicked)="modal.set(null)"></ds-button>
         <ds-button label="Confirmar" [showIcon]="false" size="L" (clicked)="confirmarConcepto()"></ds-button>
