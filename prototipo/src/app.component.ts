@@ -2,21 +2,18 @@ import { DialogFocusDirective } from './dialog-focus.directive';
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
+import { PrSelectComponent } from './pr-select.component';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
 type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'entidades' | 'pendiente';
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
 
-const EJEMPLO = {
-  cuit: '20000000000', obligado: '20000000000', telefono: '11 0000 0000',
-  correo: 'persona@ejemplo.com', receptora: '999 - Organismo de ejemplo', ordenante: '999 - Organismo de ejemplo',
-};
 const VACIO = { cuit: '', obligado: '', telefono: '', correo: '', receptora: '', ordenante: '' };
 
 @Component({
   selector: 'pr-root',
   standalone: true,
-  imports: [DialogFocusDirective, CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent],
+  imports: [DialogFocusDirective, CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent, PrSelectComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
@@ -45,7 +42,14 @@ export class AppComponent {
     this.tabEntidad.set(next);
     setTimeout(() => document.getElementById('tab-' + next)?.focus());
   }
-  readonly organismos = ['999 - Organismo de ejemplo', '998 - Otro organismo de ejemplo'];
+  // Listado según Figma (eRECAUDA, nodo 6245:13164). Figma solo muestra 8 entidades y el desplegable de
+  // "Entidad Receptora"; se usa el mismo listado para "Entidad Ordenante".
+  readonly organismos = [
+    '101 - Fundación Miguel Lillo', '113 - Teatro Nacional Cervantes',
+    '114 - Instituto Nacional de Asociativismo y Economía Social', '200 - Registro Nacional de las Personas (RENAPER)',
+    '205 - Agencia de Administración de Bienes del Estado', '207 - Ente Nacional de Comunicaciones',
+    '305 - Jefatura de Gabinete de Ministros', '310 - Ministerio de Salud',
+  ];
 
   form = { ...VACIO };
   importe = '';
@@ -84,14 +88,10 @@ export class AppComponent {
     this.go(destino);
   }
 
-  completarEjemplo(): void {
-    this.form = { ...EJEMPLO };
-    this.version++;
-  }
-
   documentoValido(valor: string): boolean { return /^(\d{7,8}|\d{11})$/.test(valor); }
   correoValido(): boolean { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(this.form.correo); }
-  nombre(valor: string): string { return this.documentoValido(valor) ? 'Persona de Ejemplo' : ''; }
+  // Nombre ficticio: en el prototipo no hay consulta real, se muestra para cualquier valor cargado.
+  nombre(valor: string): string { return valor.trim() ? 'María López' : ''; }
 
   estado(valido: boolean, valor: string): 'default' | 'error' {
     return !valido && (this.intento || valor.length > 0) ? 'error' : 'default';

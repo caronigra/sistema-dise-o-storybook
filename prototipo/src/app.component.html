@@ -10,13 +10,14 @@
     </button>
     <nav class="nav" aria-label="Principal">
       <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
-      <button *ngIf="screen() !== 'home'" class="nav__item nav__item--on" (click)="reset('datos')">Generar Comprobante</button>
+      <button *ngIf="screen() !== 'home'" class="nav__item" aria-current="page" (click)="reset('datos')">Generar Comprobante</button>
       <button class="nav__item" (click)="modal.set('pendiente')">Ayuda</button>
       <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
       <span class="nav__spacer"></span>
       <ng-container *ngIf="screen() !== 'home'">
         <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
-        <span class="user"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg> Anónimo <button class="linklike" (click)="modal.set('salir')">Salir</button></span>
+        <span class="user"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg> Anónimo</span>
+        <ds-button variant="link" size="M" label="Salir" [showIcon]="false" (clicked)="modal.set('salir')"></ds-button>
       </ng-container>
     </nav>
   </header>
@@ -72,42 +73,41 @@
     </ng-container>
 
     <div class="content" *ngIf="screen() !== 'home'">
-      <h1 class="title">Generar Comprobante de Pago</h1>
-      <ol class="steps" *ngIf="screen() !== 'comprobante'">
-        <li [class.on]="screen() === 'datos'" [attr.aria-current]="screen() === 'datos' ? 'step' : null">Completar Datos</li>
-        <li [class.on]="screen() === 'pago'" [attr.aria-current]="screen() === 'pago' ? 'step' : null">Medios de Pago</li>
+      <h1 class="title">Generar comprobante de pago</h1>
+      <ol class="steps" aria-label="Pasos" *ngIf="screen() !== 'comprobante'">
+        <li [class.on]="screen() === 'datos'" [attr.aria-current]="screen() === 'datos' ? 'step' : null"><span class="steps__n" aria-hidden="true">1</span><span class="sr">Paso 1 de 2: </span>Completar datos</li>
+        <li [class.on]="screen() === 'pago'" [attr.aria-current]="screen() === 'pago' ? 'step' : null"><span class="steps__n" aria-hidden="true">2</span><span class="sr">Paso 2 de 2: </span>Medios de pago</li>
       </ol>
 
       <!-- Completar datos -->
       <ng-container *ngIf="screen() === 'datos'">
         <div class="alert alert--warning">Es importante completar correctamente los datos para que el pago sea recibido. En caso de dudas, contactate con el organismo que te instruyó para hacer el pago.</div>
-        <button class="linklike link demo" (click)="completarEjemplo()">Completar con datos de ejemplo (solo prototipo)</button>
 
         <ng-container *ngFor="let v of [version]">
           <section class="card">
-            <h3>Datos Generales</h3>
-            <h4>Contribuyente / Deudor</h4>
+            <h2>Datos generales</h2>
+            <h3>Contribuyente / Deudor</h3>
             <p class="hint">Persona o Entidad que tiene la obligación de pago.</p>
             <div class="row">
               <div>
                 <ds-input label="N° CUIT/ CUIL/ CDI/DNI*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.cuit" [state]="estado(documentoValido(form.cuit), form.cuit)" (valueChange)="form.cuit = $event"></ds-input>
                 <p class="support" [class.support--error]="estado(documentoValido(form.cuit), form.cuit) === 'error'">{{ estado(documentoValido(form.cuit), form.cuit) === 'error' ? 'Ingresá 7, 8 u 11 números' : 'Sin espacios ni guiones' }}</p>
               </div>
-              <label class="field field--off"><span>Nombre de Contribuyente</span><input disabled [value]="nombre(form.cuit)"></label>
+              <div><label class="field field--ro"><span>Nombre del contribuyente</span><input readonly [value]="nombre(form.cuit)" aria-describedby="ayuda-nombre1"></label><p class="support" id="ayuda-nombre1">Se completa solo al ingresar el número</p></div>
             </div>
-            <h4>Obligado / Usuario</h4>
+            <h3>Obligado / Usuario</h3>
             <p class="hint">Es el usuario que ingresa al sistema.</p>
             <div class="row">
               <div>
                 <ds-input label="N° CUIT/ CUIL/ CDI/DNI*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.obligado" [state]="estado(documentoValido(form.obligado), form.obligado)" (valueChange)="form.obligado = $event"></ds-input>
                 <p class="support" [class.support--error]="estado(documentoValido(form.obligado), form.obligado) === 'error'">{{ estado(documentoValido(form.obligado), form.obligado) === 'error' ? 'Ingresá 7, 8 u 11 números' : 'Sin espacios ni guiones' }}</p>
               </div>
-              <label class="field field--off"><span>Nombre de Contribuyente</span><input disabled [value]="nombre(form.obligado)"></label>
+              <div><label class="field field--ro"><span>Nombre del obligado</span><input readonly [value]="nombre(form.obligado)" aria-describedby="ayuda-nombre2"></label><p class="support" id="ayuda-nombre2">Se completa solo al ingresar el número</p></div>
             </div>
           </section>
 
           <section class="card">
-            <h3>Datos de Contacto</h3>
+            <h2>Datos de contacto</h2>
             <div class="row">
               <div>
                 <ds-input label="Teléfono*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.telefono" [state]="estado(!!form.telefono.trim(), form.telefono)" (valueChange)="form.telefono = $event"></ds-input>
@@ -122,32 +122,28 @@
         </ng-container>
 
         <section class="card">
-          <h3>Seleccionar Entidades</h3>
-          <label class="field" [class.field--error]="intento && !form.receptora"><span>Entidad Receptora de los Fondos*</span>
-            <select (change)="form.receptora = valorDe($event)">
-              <option value="" [selected]="!form.receptora">Seleccioná una entidad</option>
-              <option *ngFor="let o of organismos" [value]="o" [selected]="form.receptora === o">{{ o }}</option>
-            </select>
-          </label>
-          <p class="support">Es el organismo que recibirá los fondos</p>
-          <label class="field" [class.field--error]="intento && !form.ordenante"><span>Entidad Ordenante*</span>
-            <select (change)="form.ordenante = valorDe($event)">
-              <option value="" [selected]="!form.ordenante">Seleccioná una entidad</option>
-              <option *ngFor="let o of organismos" [value]="o" [selected]="form.ordenante === o">{{ o }}</option>
-            </select>
-          </label>
-          <p class="support">Es el organismo que dio la instrucción de realizar el pago</p>
+          <h2>Entidades</h2>
+          <div class="row">
+            <div>
+              <pr-select label="Entidad Receptora de Fondos*" [options]="organismos" [value]="form.receptora" [error]="intento && !form.receptora" describedBy="ayuda-rec" (valueChange)="form.receptora = $event"></pr-select>
+              <p class="support" [class.support--error]="intento && !form.receptora" id="ayuda-rec">{{ intento && !form.receptora ? 'Seleccioná la entidad que recibe los fondos' : 'Es el organismo que recibirá los fondos' }}</p>
+            </div>
+            <div>
+              <pr-select label="Entidad Ordenante*" [options]="organismos" [value]="form.ordenante" [error]="intento && !form.ordenante" describedBy="ayuda-ord" (valueChange)="form.ordenante = $event"></pr-select>
+              <p class="support" [class.support--error]="intento && !form.ordenante" id="ayuda-ord">{{ intento && !form.ordenante ? 'Seleccioná la entidad que dio la instrucción de pago' : 'Es el organismo que dio la instrucción de realizar el pago' }}</p>
+            </div>
+          </div>
         </section>
 
         <section class="card card--inline" *ngIf="!concepto">
-          <strong>Seleccionar Concepto a Pagar*</strong>
+          <h2>Concepto a pagar*</h2>
           <ds-button label="Agregar concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
         </section>
       </ng-container>
 
       <!-- Medios de pago: resumen -->
       <ng-container *ngIf="screen() === 'pago'">
-        <h3 class="subtitle">Resumen</h3>
+        <h2 class="subtitle">Resumen</h2>
         <section class="card">
           <dl class="summary">
             <dt>Contribuyente / Deudor</dt><dd>{{ form.cuit }} · {{ nombre(form.cuit) }}</dd>
