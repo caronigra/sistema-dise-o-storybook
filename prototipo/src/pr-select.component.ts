@@ -20,9 +20,9 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="sel" [class.sel--open]="open" [class.sel--error]="error" [class.sel--filled]="!!value || !!query">
+    <div class="sel" [class.sel--disabled]="disabled" [class.sel--open]="open" [class.sel--error]="error" [class.sel--filled]="!!value || !!query">
       <ng-container *ngIf="!searchable; else buscador">
-        <button type="button" class="sel__field" role="combobox"
+        <button type="button" class="sel__field" role="combobox" [disabled]="disabled"
           [id]="uid" [attr.aria-expanded]="open" aria-haspopup="listbox" [attr.aria-controls]="uid + '-list'"
           [attr.aria-labelledby]="uid + '-label ' + uid" [attr.aria-describedby]="describedBy || null"
           [attr.aria-required]="required" [attr.aria-invalid]="error"
@@ -66,6 +66,8 @@ export class PrSelectComponent {
   @Input() error = false;
   @Input() required = true;
   @Input() searchable = false;
+  /** Solo lectura: se ve como el select deshabilitado del sistema y no abre el panel. */
+  @Input() disabled = false;
   @Input() describedBy = '';
   @Output() readonly valueChange = new EventEmitter<string>();
   @Output() readonly groupChange = new EventEmitter<string>();
