@@ -201,8 +201,8 @@ td.acc { white-space: nowrap; width: 1%; }
 .ds-input[data-state='Error'] .ds-input__field::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; background: var(--ds-token-color-input-border-error); -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; pointer-events: none; }
 .sel--error::after { content: ''; position: absolute; right: 44px; top: 28px; transform: translateY(-50%); z-index: 1; width: 24px; height: 24px; background: var(--ds-token-color-input-border-error); -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; pointer-events: none; }
 .sel--error .sel__field { padding-right: 76px; }
-.support--error { display: flex; align-items: flex-start; gap: var(--ds-token-spacing-8); }
-.support--error::before { content: ''; flex: 0 0 16px; height: 16px; margin-top: 2px; background: currentColor; -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; }
+.card__msg { display: flex; align-items: flex-start; gap: var(--ds-token-spacing-8); }
+.card__msg::before { content: ''; flex: 0 0 16px; height: 16px; margin-top: 2px; background: currentColor; -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; }
 /* Sección obligatoria sin completar */
 .card--error { border-color: var(--ds-token-color-input-border-error); box-shadow: inset 0 0 0 1px var(--ds-token-color-input-border-error); }
 .card__msg { flex: 1 0 100%; margin: 0; }
