@@ -189,3 +189,6 @@ thead th { background: var(--ds-token-palette-brand-erecauda-green-100); color: 
 .card--modal ds-input input, .card--modal ds-input .input { background-color: #fff; }
 .card--modal table { background: #fff; border-radius: var(--ds-token-border-radius-8); }
 .card--modal h3 { display: flex; align-items: center; gap: var(--ds-token-spacing-8); }
+
+.icon-btn svg { width: 24px; height: 24px; fill: currentColor; }
+td.acc { white-space: nowrap; width: 1%; }
