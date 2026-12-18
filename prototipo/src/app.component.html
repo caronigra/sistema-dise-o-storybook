@@ -189,7 +189,7 @@
           <label><input type="radio" name="medio" [checked]="medio === 'qr'" (change)="medio = 'qr'"> QR (Billetera Electrónica)</label>
           <label><input type="radio" name="medio" [checked]="medio === 'boleta'" (change)="medio = 'boleta'"> Boleta de Pago</label>
         </fieldset>
-        <label class="field field--short field--off"><span>Fecha de Vencimiento</span><input disabled value="20/03/2027"></label>
+        <div class="dp-wrap"><pr-datepicker label="Fecha de Vencimiento" [value]="fechaVto" (valueChange)="fechaVto = $event"></pr-datepicker></div>
         <div class="captcha"><ds-checkbox label="No soy un robot (simulado)" [checked]="noRobot" (checkedChange)="noRobot = $event; aviso = ''"></ds-checkbox></div>
         <div class="actions">
           <ds-button variant="secondary" label="Volver" [showIcon]="false" size="L" (clicked)="go('datos')"></ds-button>
@@ -216,7 +216,7 @@
             <p><strong>Para efectuar el pago ingrese a una billetera electrónica de una entidad habilitada y escanee el código QR</strong></p>
             <div class="placeholder qr">QR de ejemplo<br>(no escaneable)</div>
           </ng-container>
-          <p>Fecha de Emisión: 20/02/2027<br>Fecha de Expiración: 20/03/2027</p>
+          <p>Fecha de Emisión: 20/02/2027<br>Fecha de Expiración: {{ fechaVto }}</p>
         </section>
         <div class="actions actions--center">
           <ds-button label="Descargar" [showIcon]="false" size="L" (clicked)="aviso = 'La descarga no está incluida en el prototipo.'"></ds-button>

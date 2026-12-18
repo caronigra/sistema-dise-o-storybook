@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsiaf/ui';
 import { PrGroup, PrSelectComponent } from './pr-select.component';
+import { PrDatepickerComponent } from './pr-datepicker.component';
 
 type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
 type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'entidades' | 'pendiente';
@@ -13,7 +14,7 @@ const VACIO = { cuit: '', obligado: '', telefono: '', correo: '', receptora: '',
 @Component({
   selector: 'pr-root',
   standalone: true,
-  imports: [DialogFocusDirective, CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent, PrSelectComponent],
+  imports: [DialogFocusDirective, CommonModule, DsButtonComponent, DsInputComponent, DsCheckboxComponent, PrSelectComponent, PrDatepickerComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent {
@@ -75,6 +76,7 @@ export class AppComponent {
   noRobot = false;
   intento = false;
   aviso = '';
+  fechaVto = '20/03/2027';
   // Se incrementa para recrear los ds-input cuando los valores cambian desde el código.
   version = 0;
 
