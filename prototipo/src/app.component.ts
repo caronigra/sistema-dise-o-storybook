@@ -5,7 +5,7 @@ import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsia
 import { PrGroup, PrSelectComponent } from './pr-select.component';
 import { PrDatepickerComponent } from './pr-datepicker.component';
 
-type Screen = 'home' | 'comprobantes' | 'datos' | 'pago' | 'comprobante';
+type Screen = 'home' | 'ayuda' | 'contacto' | 'comprobantes' | 'datos' | 'pago' | 'comprobante';
 type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'entidades' | 'pendiente';
 interface Fila { id: number; fecha: string; receptora: string; ordenante: string; concepto: string; importe: number; estado: 'Generado' | 'Pagado' | 'Confirmado' | 'Expirado'; medio: 'QR' | 'VEP' }
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
@@ -25,6 +25,70 @@ export class AppComponent {
   readonly conClave = signal(false);
   readonly cuitClave = '27-22222333-1';
   avisoListado = true;
+  // Ayuda y Contacto se pueden abrir desde cualquier pantalla; "previa" permite volver sin perder lo cargado.
+  previa: Screen = 'home';
+  esFlujo(): boolean { return ['datos', 'pago', 'comprobante'].includes(this.screen()); }
+  enSesion(): boolean { const s = this.screen(); return s === 'comprobantes' || this.esFlujo() || ((s === 'ayuda' || s === 'contacto') && this.previa !== 'home'); }
+  etiquetaPrevia(): string { return this.previa === 'home' ? 'Inicio' : this.previa === 'comprobantes' ? 'Mis Comprobantes' : 'Generar Comprobante'; }
+  abrirInfo(destino: 'ayuda' | 'contacto'): void {
+    if (this.screen() !== 'ayuda' && this.screen() !== 'contacto') { this.previa = this.screen(); }
+    const prev = this.previa; this.go(destino); this.previa = prev;
+    if (destino === 'ayuda') { this.modulo = ''; this.busqueda = ''; this.abierta = ''; }
+    if (destino === 'contacto') { this.enviado = false; this.cIntento = false; }
+  }
+  volver(): void { const p = this.previa; this.screen.set(p); window.scrollTo(0, 0); }
+  // ---- Ayuda ----
+  modulos = [
+    { id: 'intro', titulo: 'Introducción a eRecauda', desc: 'Qué es eRecauda y quiénes pueden usarlo' },
+    { id: 'pasos', titulo: 'Primeros Pasos', desc: 'Cómo ingresar y qué datos necesitás' },
+    { id: 'generar', titulo: 'Generar Comprobante de pago', desc: 'Cómo completar el formulario' },
+    { id: 'pagar', titulo: 'Pagar Comprobante Generado', desc: 'Dónde y cómo pagar el comprobante' },
+    { id: 'problemas', titulo: 'Solución de Problemas', desc: 'Qué hacer si algo no funciona' },
+  ];
+  // Las preguntas "¿Qué es…?" y "¿Para qué sirve…?" salen de Figma; el resto de las preguntas y todas las respuestas son de ejemplo.
+  preguntas = [
+    { m: 'intro', q: '¿Qué es eRecauda?', a: 'Es el sistema con el que los organismos de la Administración Pública Nacional reciben pagos de contribuyentes y usuarios.' },
+    { m: 'intro', q: '¿Para qué sirve eRecauda?', a: 'Sirve para generar un comprobante de pago (QR o boleta) y abonarlo por los medios habilitados.' },
+    { m: 'intro', q: '¿Quiénes pueden usar eRecauda?', a: 'Cualquier persona o entidad con una obligación de pago hacia un organismo adherido.' },
+    { m: 'pasos', q: '¿Necesito clave fiscal para ingresar?', a: 'No. Podés ingresar sin clave, pero con clave fiscal ves el historial de tus comprobantes y podés copiarlos.' },
+    { m: 'pasos', q: '¿Qué datos necesito tener a mano?', a: 'El CUIT, CUIL, CDI o DNI del contribuyente, un teléfono, un correo, el organismo receptor y el concepto a pagar.' },
+    { m: 'generar', q: '¿Qué es el contribuyente y qué es el obligado?', a: 'El contribuyente es quien debe el pago; el obligado es la persona que usa el sistema para generarlo.' },
+    { m: 'generar', q: '¿Puedo cargar más de un concepto?', a: 'En esta versión se carga un concepto por comprobante.' },
+    { m: 'pagar', q: '¿Cómo pago un QR?', a: 'Desde la billetera electrónica de una entidad habilitada, escaneando el código QR del comprobante.' },
+    { m: 'pagar', q: '¿Hasta cuándo puedo pagar?', a: 'Hasta la fecha de expiración que figura en el comprobante.' },
+    { m: 'problemas', q: 'No me deja continuar, ¿qué reviso?', a: 'Revisá los campos marcados en rojo y que hayas agregado un concepto a pagar.' },
+    { m: 'problemas', q: '¿Cómo consulto algo que no encuentro acá?', a: 'Escribinos desde Contacto y adjuntá el comprobante generado.' },
+  ];
+  modulo = ''; busqueda = ''; abierta = '';
+  preguntasVisibles() {
+    const t = this.busqueda.trim().toLowerCase();
+    return this.preguntas.filter(x => t ? (x.q + ' ' + x.a).toLowerCase().includes(t) : x.m === this.modulo);
+  }
+  tituloModulo(id: string): string { return this.modulos.find(m => m.id === id)?.titulo ?? ''; }
+  alternar(q: string): void { this.abierta = this.abierta === q ? '' : q; }
+  // ---- Contacto ----
+  c = { nombre: '', correo: '', correo2: '', telefono: '', concepto: '', numero: '', motivo: '' };
+  cArchivos: string[] = []; cArchivoError = ''; cRobot = false; cIntento = false; enviado = false; versionContacto = 0;
+  cCorreoOk(): boolean { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(this.c.correo); }
+  cCorreo2Ok(): boolean { return !!this.c.correo2 && this.c.correo2.trim().toLowerCase() === this.c.correo.trim().toLowerCase(); }
+  cCompleto(): boolean { return !!this.c.nombre.trim() && this.cCorreoOk() && this.cCorreo2Ok() && !!this.c.motivo.trim() && this.cRobot; }
+  cEstado(ok: boolean, v: string): 'default' | 'error' { return !ok && (this.cIntento || v.length > 0) ? 'error' : 'default'; }
+  cAdjuntar(files: FileList | null): void {
+    this.cArchivoError = '';
+    Array.from(files ?? []).forEach(f => {
+      if (f.type !== 'application/pdf' && !f.name.toLowerCase().endsWith('.pdf')) { this.cArchivoError = `“${f.name}” no es un PDF.`; }
+      else if (f.size > 10 * 1024 * 1024) { this.cArchivoError = `“${f.name}” supera los 10 MB.`; }
+      else { this.cArchivos = [...this.cArchivos, f.name]; }
+    });
+  }
+  enviar(): void {
+    this.cIntento = true;
+    if (!this.cCompleto()) { setTimeout(() => document.querySelector<HTMLElement>('#form-contacto [data-state="Error"], #form-contacto [aria-invalid="true"], #form-contacto .support--error')?.scrollIntoView({ block: 'center' })); return; }
+    this.c = { nombre: '', correo: '', correo2: '', telefono: '', concepto: '', numero: '', motivo: '' };
+    this.cArchivos = []; this.cRobot = false; this.cIntento = false; this.enviado = true; this.versionContacto++;
+    window.scrollTo(0, 0);
+    setTimeout(() => document.getElementById('aviso-enviado')?.focus());
+  }
   readonly estados = ['Generado', 'Pagado', 'Confirmado', 'Expirado'] as const;
   // Datos ficticios; el listado real vendría del servicio.
   filas: Fila[] = Array.from({ length: 23 }, (_, i) => ({

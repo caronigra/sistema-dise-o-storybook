@@ -4,18 +4,23 @@
 
 <div class="page">
   <header class="topbar">
-    <button class="logo" (click)="screen() === 'home' ? null : modal.set('salir')">
+    <button class="logo" (click)="enSesion() ? modal.set('salir') : (screen() === 'home' ? null : go('home'))">
       <span class="logo__name">eRECAUDA</span>
       <span class="logo__desc">Sistema de Recaudación de la Administración Pública Nacional</span>
     </button>
     <nav class="nav" aria-label="Principal">
-      <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
-      <button *ngIf="screen() !== 'home' && conClave()" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? 'page' : null" (click)="go('comprobantes')">Mis Comprobantes</button>
-      <button *ngIf="screen() !== 'home'" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? null : 'page'" (click)="reset('datos')">Generar Comprobante</button>
-      <button class="nav__item" (click)="modal.set('pendiente')">Ayuda</button>
-      <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
+      <ng-container *ngIf="screen() === 'ayuda' || screen() === 'contacto'">
+        <button class="nav__item" (click)="volver()">{{ etiquetaPrevia() }}</button>
+      </ng-container>
+      <ng-container *ngIf="screen() !== 'ayuda' && screen() !== 'contacto'">
+        <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
+        <button *ngIf="screen() !== 'home' && conClave()" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? 'page' : null" (click)="go('comprobantes')">Mis Comprobantes</button>
+        <button *ngIf="screen() !== 'home'" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? null : 'page'" (click)="reset('datos')">Generar Comprobante</button>
+      </ng-container>
+      <button class="nav__item" [attr.aria-current]="screen() === 'ayuda' ? 'page' : null" (click)="abrirInfo('ayuda')">Ayuda</button>
+      <button class="nav__item" [attr.aria-current]="screen() === 'contacto' ? 'page' : null" (click)="abrirInfo('contacto')">Contacto</button>
       <span class="nav__spacer"></span>
-      <ng-container *ngIf="screen() !== 'home'">
+      <ng-container *ngIf="enSesion()">
         <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
         <span class="user"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg> {{ conClave() ? cuitClave : 'Anónimo' }}</span>
         <ds-button variant="link" size="M" label="Salir" [showIcon]="false" (clicked)="modal.set('salir')"></ds-button>
@@ -24,6 +29,94 @@
   </header>
 
   <main class="body">
+    <!-- Ayuda -->
+    <ng-container *ngIf="screen() === 'ayuda'">
+      <nav class="crumbs" aria-label="Ruta de navegación" *ngIf="modulo && !busqueda.trim()">
+        <a href="javascript:void(0)" (click)="modulo = ''; abierta = ''">Ayuda</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ tituloModulo(modulo) }}</span>
+      </nav>
+      <header class="help-head">
+        <h1 class="title" tabindex="-1">Centro de Ayuda eRecauda</h1>
+        <p>Sistema de Recaudación de la Administración Pública Nacional</p>
+      </header>
+      <form class="search" role="search" (submit)="$event.preventDefault()">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="search" aria-label="Buscar en la ayuda" placeholder="¿Qué necesita saber?" [value]="busqueda" (input)="busqueda = $any($event.target).value; abierta = ''">
+      </form>
+      <p class="sr-only" role="status" aria-live="polite">{{ (modulo || busqueda.trim()) ? preguntasVisibles().length + ' preguntas' : '' }}</p>
+
+      <section class="cards-help" *ngIf="!modulo && !busqueda.trim()" aria-label="Módulos de ayuda">
+        <button type="button" class="help-card" *ngFor="let m of modulos" (click)="modulo = m.id">
+          <span class="help-card__img" aria-hidden="true"></span>
+          <strong>{{ m.titulo }}</strong>
+          <span>{{ m.desc }}</span>
+        </button>
+      </section>
+
+      <section class="faq" *ngIf="modulo || busqueda.trim()">
+        <h2 *ngIf="!busqueda.trim()">{{ tituloModulo(modulo) }}</h2>
+        <h2 *ngIf="busqueda.trim()">Resultados de la búsqueda</h2>
+        <div class="acc">
+          <div class="acc__item" *ngFor="let x of preguntasVisibles()">
+            <h3><button type="button" [attr.aria-expanded]="abierta === x.q" [attr.aria-controls]="'resp-' + x.q.length + x.m" (click)="alternar(x.q)">
+              <span>{{ x.q }}<small *ngIf="busqueda.trim()"> · {{ tituloModulo(x.m) }}</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </button></h3>
+            <div class="acc__body" [id]="'resp-' + x.q.length + x.m" role="region" *ngIf="abierta === x.q">{{ x.a }}</div>
+          </div>
+          <p class="empty-help" *ngIf="!preguntasVisibles().length">No encontramos preguntas para “{{ busqueda }}”. Probá con otras palabras o <a href="javascript:void(0)" (click)="abrirInfo('contacto')">escribinos desde Contacto</a>.</p>
+        </div>
+      </section>
+    </ng-container>
+
+    <!-- Contacto -->
+    <ng-container *ngIf="screen() === 'contacto'">
+      <h1 class="title center" tabindex="-1">Contacto</h1>
+      <div class="contact">
+        <p id="aviso-enviado" class="alert alert--success" role="status" tabindex="-1" *ngIf="enviado">Tu consulta fue enviada, recibirás una copia en la casilla de correo que informaste.</p>
+        <p class="center">Si tenés inconvenientes al generar el comprobante o cualquier otra consulta, completá el formulario. Cuanto más precisos sean los datos que ingreses, mejor podremos resolver tu problema.</p>
+        <form id="form-contacto" class="card contact__form" novalidate (submit)="$event.preventDefault(); enviar()">
+          <ng-container *ngFor="let v of [versionContacto]">
+            <div>
+              <ds-input label="Nombre y Apellido*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="c.nombre" [state]="cEstado(!!c.nombre.trim(), c.nombre)" (valueChange)="c.nombre = $event"></ds-input>
+              <p class="support support--error" *ngIf="cIntento && !c.nombre.trim()">Ingresá tu nombre y apellido</p>
+            </div>
+            <div>
+              <ds-input label="Correo Electrónico*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="c.correo" [state]="cEstado(cCorreoOk(), c.correo)" (valueChange)="c.correo = $event"></ds-input>
+              <p class="support support--error" *ngIf="(cIntento || c.correo) && !cCorreoOk()">Ingresá un correo válido, por ejemplo nombre@dominio.com</p>
+            </div>
+            <div>
+              <ds-input label="Confirmar Correo Electrónico*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="c.correo2" [state]="cEstado(cCorreo2Ok(), c.correo2)" (valueChange)="c.correo2 = $event"></ds-input>
+              <p class="support support--error" *ngIf="(cIntento || c.correo2) && !cCorreo2Ok()">Los correos no coinciden</p>
+            </div>
+            <ds-input label="Teléfono de Contacto" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="c.telefono" (valueChange)="c.telefono = $event"></ds-input>
+            <pr-select [required]="false" [searchable]="true" label="Seleccionar Concepto" [groups]="conceptos" [value]="c.concepto" (valueChange)="c.concepto = $event"></pr-select>
+            <ds-input label="Número de comprobante de pago (VEP, QR)" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="c.numero" (valueChange)="c.numero = $event"></ds-input>
+          </ng-container>
+          <div class="obs">
+            <label for="c-motivo">Motivo de Consulta*</label>
+            <textarea id="c-motivo" rows="5" placeholder="Ingrese texto" [value]="c.motivo" [attr.aria-invalid]="cIntento && !c.motivo.trim() ? 'true' : null" aria-describedby="err-motivo" (input)="c.motivo = $any($event.target).value"></textarea>
+            <p class="support support--error" id="err-motivo" *ngIf="cIntento && !c.motivo.trim()">Contanos el motivo de tu consulta</p>
+          </div>
+          <p class="alert alert--info">Adjuntá el comprobante generado u otros archivos relevantes para tu consulta.</p>
+          <div class="upload" (dragover)="$event.preventDefault()" (drop)="$event.preventDefault(); cAdjuntar($any($event).dataTransfer.files)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            <p><span>Seleccioná un archivo o arrastralo acá</span><small>Solo archivos PDF de hasta 10 MB</small></p>
+            <input #cFile type="file" accept="application/pdf,.pdf" multiple hidden (change)="cAdjuntar(cFile.files); cFile.value = ''">
+            <ds-button variant="secondary" label="Seleccionar archivo" [showIcon]="false" (clicked)="cFile.click()"></ds-button>
+          </div>
+          <p class="support support--error" role="alert" *ngIf="cArchivoError">{{ cArchivoError }}</p>
+          <ul class="files" *ngIf="cArchivos.length" aria-label="Archivos adjuntos">
+            <li *ngFor="let a of cArchivos; let i = index">{{ a }}
+              <button type="button" class="icon-btn" [attr.aria-label]="'Quitar ' + a" title="Quitar" (click)="cArchivos.splice(i, 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+            </li>
+          </ul>
+          <div class="captcha"><ds-checkbox label="No soy un robot (simulado)" [checked]="cRobot" (checkedChange)="cRobot = $event"></ds-checkbox></div>
+          <p class="support support--error" *ngIf="cIntento && !cRobot">Confirmá que no sos un robot</p>
+          <div class="actions actions--center"><ds-button type="submit" label="Enviar" [showIcon]="false" size="L"></ds-button></div>
+        </form>
+      </div>
+    </ng-container>
+
     <!-- Mis comprobantes (solo con clave fiscal) -->
     <ng-container *ngIf="screen() === 'comprobantes'">
       <div class="list-head">
@@ -149,7 +242,7 @@
       </section>
     </ng-container>
 
-    <div class="content" *ngIf="screen() !== 'home' && screen() !== 'comprobantes'">
+    <div class="content" *ngIf="esFlujo()">
       <h1 class="title">Generar comprobante de pago</h1>
       <ol class="steps" aria-label="Pasos" *ngIf="screen() !== 'comprobante'">
         <li [class.on]="screen() === 'datos'" [attr.aria-current]="screen() === 'datos' ? 'step' : null"><span class="steps__n" aria-hidden="true">1</span><span class="sr">Paso 1 de 2: </span>Completar datos</li>
@@ -303,7 +396,7 @@
   </main>
 
   <footer class="footer">
-    <div><strong class="brand">eRECAUDA</strong><span>{{ screen() === 'home' ? 'Inicio' : (conClave() ? 'Mis Comprobantes · Generar Comprobante' : 'Generar Comprobante') }} · Ayuda · Contacto</span></div>
+    <div><strong class="brand">eRECAUDA</strong><span>{{ !enSesion() ? 'Inicio' : (conClave() ? 'Mis Comprobantes · Generar Comprobante' : 'Generar Comprobante') }} · <a href="javascript:void(0)" (click)="abrirInfo('ayuda')">Ayuda</a> · <a href="javascript:void(0)" (click)="abrirInfo('contacto')">Contacto</a></span></div>
     <p>Prototipo de diseño · DGSIAF</p>
   </footer>
 </div>
