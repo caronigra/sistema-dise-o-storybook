@@ -112,7 +112,7 @@
             <div class="row">
               <div>
                 <ds-input label="Teléfono*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.telefono" [state]="estado(!!form.telefono.trim(), form.telefono)" (valueChange)="form.telefono = $event"></ds-input>
-                <p class="support">Ej: (011) 1234-5678</p>
+                <p class="support" [class.support--error]="estado(!!form.telefono.trim(), form.telefono) === 'error'">{{ estado(!!form.telefono.trim(), form.telefono) === 'error' ? 'Ingresá un teléfono de contacto' : 'Ej: (011) 1234-5678' }}</p>
               </div>
               <div>
                 <ds-input label="Correo Electrónico*" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="form.correo" [state]="estado(correoValido(), form.correo)" (valueChange)="form.correo = $event"></ds-input>
@@ -136,9 +136,10 @@
           </div>
         </section>
 
-        <section class="card card--inline" *ngIf="!concepto">
+        <section class="card card--inline" [class.card--error]="intento" *ngIf="!concepto">
           <h2>Concepto a pagar*</h2>
           <ds-button variant="secondary" label="Agregar concepto" [showIcon]="false" (clicked)="abrirConcepto()"></ds-button>
+          <p class="support support--error card__msg" id="err-concepto" *ngIf="intento">Agregá un concepto a pagar para continuar.</p>
         </section>
       </ng-container>
 

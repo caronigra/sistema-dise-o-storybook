@@ -194,3 +194,15 @@ thead th { background: var(--ds-token-palette-brand-erecauda-green-100); color: 
 td.acc { white-space: nowrap; width: 1%; }
 .alert[tabindex]:focus { outline: none; }
 .alert[tabindex]:focus-visible { outline: 3px solid var(--ds-token-color-input-border-focus); outline-offset: 2px; }
+
+/* Íconos de error: no depender solo del color (WCAG 1.4.1).
+   ds-input trae el ícono en su plantilla pero no se renderiza (usa *ngIf sin importar CommonModule), así que se dibuja acá. */
+:root { --pr-icon-error: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z%22/%3E%3C/svg%3E"); }
+.ds-input[data-state='Error'] .ds-input__field::after { content: ''; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; background: var(--ds-token-color-input-border-error); -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; pointer-events: none; }
+.sel--error::after { content: ''; position: absolute; right: 44px; top: 28px; transform: translateY(-50%); z-index: 1; width: 24px; height: 24px; background: var(--ds-token-color-input-border-error); -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; pointer-events: none; }
+.sel--error .sel__field { padding-right: 76px; }
+.support--error { display: flex; align-items: flex-start; gap: var(--ds-token-spacing-8); }
+.support--error::before { content: ''; flex: 0 0 16px; height: 16px; margin-top: 2px; background: currentColor; -webkit-mask: var(--pr-icon-error) center / contain no-repeat; mask: var(--pr-icon-error) center / contain no-repeat; }
+/* Sección obligatoria sin completar */
+.card--error { border-color: var(--ds-token-color-input-border-error); box-shadow: inset 0 0 0 1px var(--ds-token-color-input-border-error); }
+.card__msg { flex: 1 0 100%; margin: 0; }
