@@ -5,10 +5,12 @@ import { DsButtonComponent, DsCheckboxComponent, DsInputComponent } from '@dgsia
 import { PrGroup, PrSelectComponent } from './pr-select.component';
 import { PrDatepickerComponent } from './pr-datepicker.component';
 
-type Screen = 'home' | 'datos' | 'pago' | 'comprobante';
+type Screen = 'home' | 'comprobantes' | 'datos' | 'pago' | 'comprobante';
 type Modal = null | 'concepto' | 'salir' | 'info' | 'provincia' | 'vep' | 'qr' | 'entidades' | 'pendiente';
+interface Fila { id: number; fecha: string; receptora: string; ordenante: string; concepto: string; importe: number; estado: 'Generado' | 'Pagado' | 'Confirmado' | 'Expirado'; medio: 'QR' | 'VEP' }
 interface Periodo { mes: string; anio: string; numero: string; fecha: string }
 
+const CUIT_CLAVE = '27222223331';
 const VACIO = { cuit: '', obligado: '', telefono: '', correo: '', receptora: '', ordenante: '' };
 
 @Component({
@@ -19,6 +21,29 @@ const VACIO = { cuit: '', obligado: '', telefono: '', correo: '', receptora: '',
 })
 export class AppComponent {
   readonly screen = signal<Screen>('home');
+  // Ingreso con clave fiscal: la persona queda identificada (CUIT simulado) y empieza en "Mis comprobantes".
+  readonly conClave = signal(false);
+  readonly cuitClave = '27-22222333-1';
+  avisoListado = true;
+  readonly estados = ['Generado', 'Pagado', 'Confirmado', 'Expirado'] as const;
+  // Datos ficticios; el listado real vendría del servicio.
+  filas: Fila[] = Array.from({ length: 23 }, (_, i) => ({
+    id: i + 1,
+    fecha: `${String(10 + (i % 18)).padStart(2, '0')}/02/2026`,
+    receptora: i % 3 === 2 ? '305 - Jefatura de Gabinete de Ministros' : '205 - Agencia de Administración de Bienes del Estado',
+    ordenante: i % 4 === 3 ? '310 - Ministerio de Salud' : '205 - Agencia de Administración de Bienes del Estado',
+    concepto: i % 2 ? 'TASAS Y VARIOS' : 'INGRESOS VARIOS',
+    importe: 1500 + (i % 5) * 500,
+    estado: this.estados[i % 4],
+    medio: i % 2 ? 'VEP' : 'QR',
+  }));
+  fil = { receptora: '', ordenante: '', desde: '', hasta: '', inicio: '', fin: '', qr: false, vep: false };
+  filtro = { ...this.fil };
+  seleccion = new Set<number>();
+  pagina = 0;
+  porPagina = 10;
+  mensajeListado = '';
+  versionFiltros = 0;
   readonly modal = signal<Modal>(null);
   readonly tabEntidad = signal<'bancarias' | 'nobancarias'>('bancarias');
   readonly bancarias = [
@@ -80,6 +105,48 @@ export class AppComponent {
   // Se incrementa para recrear los ds-input cuando los valores cambian desde el código.
   version = 0;
 
+  private num(v: string): number | null { const n = Number(v.replace(/\./g, '').replace(',', '.')); return v.trim() && !isNaN(n) ? n : null; }
+  private fecha(v: string): number | null {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : null;
+  }
+  filasFiltradas(): Fila[] {
+    const f = this.filtro, d = this.num(f.desde), h = this.num(f.hasta), i = this.fecha(f.inicio), fin = this.fecha(f.fin);
+    return this.filas.filter(r => {
+      const t = this.fecha(r.fecha)!;
+      return (!f.receptora || r.receptora === f.receptora) && (!f.ordenante || r.ordenante === f.ordenante)
+        && (d === null || r.importe >= d) && (h === null || r.importe <= h)
+        && (i === null || t >= i) && (fin === null || t <= fin)
+        && ((!f.qr && !f.vep) || (f.qr && r.medio === 'QR') || (f.vep && r.medio === 'VEP'));
+    });
+  }
+  filasPagina(): Fila[] { const a = this.filasFiltradas(); return a.slice(this.pagina * this.porPagina, (this.pagina + 1) * this.porPagina); }
+  totalPaginas(): number { return Math.max(1, Math.ceil(this.filasFiltradas().length / this.porPagina)); }
+  rango(): string { const n = this.filasFiltradas().length; return n ? `${this.pagina * this.porPagina + 1} - ${Math.min(n, (this.pagina + 1) * this.porPagina)} de ${n}` : '0 de 0'; }
+  irPagina(p: number): void { this.pagina = Math.min(Math.max(0, p), this.totalPaginas() - 1); }
+  filtrar(): void { this.filtro = { ...this.fil }; this.pagina = 0; this.seleccion.clear(); this.mensajeListado = `${this.filasFiltradas().length} comprobantes encontrados.`; }
+  limpiar(): void {
+    this.fil = { receptora: '', ordenante: '', desde: '', hasta: '', inicio: '', fin: '', qr: false, vep: false };
+    this.versionFiltros++; this.filtrar();
+  }
+  trackFila(_: number, r: Fila): number { return r.id; }
+  tildar(id: number, v: boolean): void { v ? this.seleccion.add(id) : this.seleccion.delete(id); }
+  todosPagina(): boolean { const p = this.filasPagina(); return p.length > 0 && p.every(r => this.seleccion.has(r.id)); }
+  algunoPagina(): boolean { return !this.todosPagina() && this.filasPagina().some(r => this.seleccion.has(r.id)); }
+  tildarTodos(v: boolean): void { this.filasPagina().forEach(r => v ? this.seleccion.add(r.id) : this.seleccion.delete(r.id)); }
+  importeFila(n: number): string { return '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2 }); }
+  descargarFila(r: Fila): void { this.mensajeListado = `La descarga del comprobante del ${r.fecha} no está incluida en el prototipo.`; }
+  descargarSeleccion(): void { this.mensajeListado = `La descarga de ${this.seleccion.size} comprobantes no está incluida en el prototipo.`; }
+  // "Copiar": empieza un comprobante nuevo con los datos del elegido.
+  copiar(r: Fila): void {
+    this.reset('datos');
+    this.form.receptora = r.receptora; this.form.ordenante = r.ordenante;
+    this.conceptoSel = r.concepto; this.conceptoGrupo = r.concepto === 'TASAS Y VARIOS' ? 'MULTAS Y PENALIDADES' : 'INGRESOS VARIOS';
+    this.importe = String(r.importe); this.concepto = true;
+    this.version++;
+  }
+  entrarConClave(): void { this.conClave.set(true); this.go('comprobantes'); this.mensajeListado = ''; }
+  salir(): void { this.conClave.set(false); this.reset('home'); }
+
   cerrar(): void {
     this.modal.set(null);
     this.aviso = '';
@@ -95,6 +162,7 @@ export class AppComponent {
 
   reset(destino: Screen): void {
     this.form = { ...VACIO };
+    if (this.conClave()) { this.form.obligado = CUIT_CLAVE; }
     this.importe = '';
     this.concepto = false;
     this.conceptoSel = ''; this.conceptoGrupo = '';

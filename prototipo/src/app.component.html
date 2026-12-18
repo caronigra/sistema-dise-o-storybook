@@ -10,19 +10,96 @@
     </button>
     <nav class="nav" aria-label="Principal">
       <button *ngIf="screen() === 'home'" class="nav__item" aria-current="page">Inicio</button>
-      <button *ngIf="screen() !== 'home'" class="nav__item" aria-current="page" (click)="reset('datos')">Generar Comprobante</button>
+      <button *ngIf="screen() !== 'home' && conClave()" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? 'page' : null" (click)="go('comprobantes')">Mis Comprobantes</button>
+      <button *ngIf="screen() !== 'home'" class="nav__item" [attr.aria-current]="screen() === 'comprobantes' ? null : 'page'" (click)="reset('datos')">Generar Comprobante</button>
       <button class="nav__item" (click)="modal.set('pendiente')">Ayuda</button>
       <button class="nav__item" (click)="modal.set('pendiente')">Contacto</button>
       <span class="nav__spacer"></span>
       <ng-container *ngIf="screen() !== 'home'">
         <ds-button *ngIf="screen() === 'comprobante'" variant="tertiary" label="Nuevo comprobante" [showIcon]="false" (clicked)="reset('datos')"></ds-button>
-        <span class="user"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg> Anónimo</span>
+        <span class="user"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg> {{ conClave() ? cuitClave : 'Anónimo' }}</span>
         <ds-button variant="link" size="M" label="Salir" [showIcon]="false" (clicked)="modal.set('salir')"></ds-button>
       </ng-container>
     </nav>
   </header>
 
   <main class="body">
+    <!-- Mis comprobantes (solo con clave fiscal) -->
+    <ng-container *ngIf="screen() === 'comprobantes'">
+      <div class="list-head">
+        <h1 class="brand" tabindex="-1">Mis Comprobantes</h1>
+        <ds-button label="Generar Nuevo Comprobante" [showIcon]="false" size="L" (clicked)="reset('datos')"></ds-button>
+      </div>
+      <p class="alert alert--info alert--close" *ngIf="avisoListado">
+        Podrás ver todos los comprobantes relacionados con tu CUIT/CUIL y los que hayas generado para terceros. También podés crear un nuevo comprobante desde cero o copiar uno existente.
+        <button type="button" class="icon-btn alert__x" aria-label="Cerrar aviso" (click)="avisoListado = false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      </p>
+      <p class="alert alert--warning" role="status" *ngIf="mensajeListado && mensajeListado.includes('prototipo')">{{ mensajeListado }}</p>
+      <p class="sr-only" role="status" aria-live="polite">{{ mensajeListado.includes('prototipo') ? '' : mensajeListado }}</p>
+      <div class="actions">
+        <ds-button variant="secondary" label="Descargar Comprobantes" [showIcon]="false" [disabled]="seleccion.size === 0" (clicked)="descargarSeleccion()"></ds-button>
+      </div>
+      <div class="list">
+        <form class="card filters" (submit)="$event.preventDefault(); filtrar()" aria-labelledby="filtros-t">
+          <h2 id="filtros-t" class="filters__t">Filtrar por:</h2>
+          <ng-container *ngFor="let v of [versionFiltros]">
+            <pr-select [searchable]="true" [required]="false" label="Entidad Receptora de Fondos" [options]="organismos" [value]="fil.receptora" (valueChange)="fil.receptora = $event"></pr-select>
+            <pr-select [searchable]="true" [required]="false" label="Entidad Ordenante" [options]="organismos" [value]="fil.ordenante" (valueChange)="fil.ordenante = $event"></pr-select>
+            <fieldset class="fset"><legend>Importe</legend>
+              <div class="pair">
+                <ds-input label="Desde" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="fil.desde" (valueChange)="fil.desde = $event"></ds-input>
+                <ds-input label="Hasta" content="label" size="XL" [fullWidth]="true" [showSupportingText]="false" [value]="fil.hasta" (valueChange)="fil.hasta = $event"></ds-input>
+              </div>
+            </fieldset>
+            <fieldset class="fset"><legend>Fecha Generación de Comprobante</legend>
+              <div class="pair pair--stack">
+                <pr-datepicker label="Fecha Inicio" [value]="fil.inicio" (valueChange)="fil.inicio = $event"></pr-datepicker>
+                <pr-datepicker label="Fecha Final" [value]="fil.fin" (valueChange)="fil.fin = $event"></pr-datepicker>
+              </div>
+            </fieldset>
+            <fieldset class="fset"><legend>Medio de Pago</legend>
+              <ds-checkbox label="QR" [checked]="fil.qr" (checkedChange)="fil.qr = $event"></ds-checkbox>
+              <ds-checkbox label="VEP" [checked]="fil.vep" (checkedChange)="fil.vep = $event"></ds-checkbox>
+            </fieldset>
+          </ng-container>
+          <ds-button type="submit" label="Filtrar" [showIcon]="false" size="L"></ds-button>
+          <ds-button variant="link" label="Limpiar Filtros" [showIcon]="false" (clicked)="limpiar()"></ds-button>
+        </form>
+        <section class="card table-card" aria-label="Listado de comprobantes">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de comprobantes, se desplaza horizontalmente">
+            <table class="tbl">
+              <caption class="sr-only">Comprobantes generados</caption>
+              <thead><tr>
+                <th scope="col" class="tbl__acc"><ds-checkbox ariaLabel="Seleccionar todos los comprobantes de la página" [checked]="todosPagina()" [indeterminate]="algunoPagina()" (checkedChange)="tildarTodos($event)"></ds-checkbox></th>
+                <th scope="col">Fecha Generación</th><th scope="col">Entidad Receptora</th><th scope="col">Entidad Ordenante</th><th scope="col">Concepto</th><th scope="col" class="num">Importe</th><th scope="col">Estado</th>
+              </tr></thead>
+              <tbody>
+                <tr *ngFor="let r of filasPagina(); trackBy: trackFila" [class.sel]="seleccion.has(r.id)">
+                  <td class="tbl__acc">
+                    <div class="acc-row">
+                      <ds-checkbox [ariaLabel]="'Seleccionar comprobante del ' + r.fecha" [checked]="seleccion.has(r.id)" (checkedChange)="tildar(r.id, $event)"></ds-checkbox>
+                      <button type="button" class="icon-btn" [attr.aria-label]="'Ver comprobante del ' + r.fecha" title="Ver" (click)="mensajeListado = 'Ver el detalle del comprobante no está incluido en el prototipo.'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></button>
+                      <button type="button" class="icon-btn" [attr.aria-label]="'Copiar comprobante del ' + r.fecha + ' para generar uno nuevo'" title="Copiar" (click)="copiar(r)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+                      <button type="button" class="icon-btn" [attr.aria-label]="'Descargar comprobante del ' + r.fecha" title="Descargar" (click)="descargarFila(r)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>
+                    </div>
+                  </td>
+                  <td>{{ r.fecha }}</td><td>{{ r.receptora }}</td><td>{{ r.ordenante }}</td><td>{{ r.concepto }}</td>
+                  <td class="num">{{ importeFila(r.importe) }}</td>
+                  <td><span class="chip" [attr.data-estado]="r.estado">{{ r.estado }}</span></td>
+                </tr>
+                <tr *ngIf="!filasPagina().length"><td colspan="7" class="empty">No hay comprobantes que coincidan con los filtros.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pager" aria-label="Paginación">
+            <span>{{ rango() }}</span>
+            <button type="button" class="icon-btn" aria-label="Página anterior" [disabled]="pagina === 0" (click)="irPagina(pagina - 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+            <button type="button" class="icon-btn" aria-label="Página siguiente" [disabled]="pagina >= totalPaginas() - 1" (click)="irPagina(pagina + 1)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+          </nav>
+        </section>
+      </div>
+    </ng-container>
+
     <!-- Inicio -->
     <ng-container *ngIf="screen() === 'home'">
       <section class="hero">
@@ -48,7 +125,7 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></svg><span><strong>Historial de comprobantes</strong><span class="sub">Para generar un comprobante nuevo a partir de uno anterior.</span></span></li>
           </ul>
           <div class="option__foot">
-            <ds-button label="Ingresar con clave" [showIcon]="false" size="L" (clicked)="modal.set('pendiente')"></ds-button>
+            <ds-button label="Ingresar con clave" [showIcon]="false" size="L" (clicked)="entrarConClave()"></ds-button>
             <p class="asociar"><button class="linklike link" (click)="modal.set('info')">Cómo asociar eRECAUDA a tu clave fiscal</button></p>
           </div>
         </article>
@@ -72,7 +149,7 @@
       </section>
     </ng-container>
 
-    <div class="content" *ngIf="screen() !== 'home'">
+    <div class="content" *ngIf="screen() !== 'home' && screen() !== 'comprobantes'">
       <h1 class="title">Generar comprobante de pago</h1>
       <ol class="steps" aria-label="Pasos" *ngIf="screen() !== 'comprobante'">
         <li [class.on]="screen() === 'datos'" [attr.aria-current]="screen() === 'datos' ? 'step' : null"><span class="steps__n" aria-hidden="true">1</span><span class="sr">Paso 1 de 2: </span>Completar datos</li>
@@ -226,7 +303,7 @@
   </main>
 
   <footer class="footer">
-    <div><strong class="brand">eRECAUDA</strong><span>{{ screen() === 'home' ? 'Inicio' : 'Generar Comprobante' }} · Ayuda · Contacto</span></div>
+    <div><strong class="brand">eRECAUDA</strong><span>{{ screen() === 'home' ? 'Inicio' : (conClave() ? 'Mis Comprobantes · Generar Comprobante' : 'Generar Comprobante') }} · Ayuda · Contacto</span></div>
     <p>Prototipo de diseño · DGSIAF</p>
   </footer>
 </div>
@@ -239,7 +316,7 @@
       <p>¿Está seguro que desea salir?</p>
       <div class="actions">
         <ds-button variant="tertiary" label="Cancelar" [showIcon]="false" (clicked)="modal.set(null)"></ds-button>
-        <ds-button label="Confirmar" [showIcon]="false" (clicked)="reset('home')"></ds-button>
+        <ds-button label="Confirmar" [showIcon]="false" (clicked)="salir()"></ds-button>
       </div>
     </ng-container>
 
