@@ -123,6 +123,10 @@ export class AppComponent {
     this.intento = true;
     if (!this.datosCompletos()) {
       this.aviso = 'Revisá los campos obligatorios y agregá un concepto.';
+      // Lleva a la persona al inicio del formulario para que complete desde el primer campo.
+      const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducir ? 'auto' : 'smooth' });
+      setTimeout(() => document.getElementById('aviso-datos')?.focus({ preventScroll: true }), 0);
       return;
     }
     this.go('pago');

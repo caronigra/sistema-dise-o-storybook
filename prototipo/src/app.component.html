@@ -81,6 +81,7 @@
 
       <!-- Completar datos -->
       <ng-container *ngIf="screen() === 'datos'">
+        <p id="aviso-datos" class="alert alert--error" role="alert" tabindex="-1" *ngIf="aviso">{{ aviso }}</p>
         <div class="alert alert--warning">Es importante completar correctamente los datos para que el pago sea recibido. En caso de dudas, contactate con el organismo que te instruyó para hacer el pago.</div>
 
         <ng-container *ngFor="let v of [version]">
@@ -165,7 +166,7 @@
         </table>
       </section>
 
-      <p class="alert alert--error" role="alert" *ngIf="aviso">{{ aviso }}</p>
+      <p class="alert alert--error" role="alert" *ngIf="aviso && screen() !== 'datos'">{{ aviso }}</p>
 
       <div class="actions" *ngIf="screen() === 'datos'">
         <ds-button variant="primary" label="Continuar" [showIcon]="false" size="L" (clicked)="continuar()"></ds-button>
